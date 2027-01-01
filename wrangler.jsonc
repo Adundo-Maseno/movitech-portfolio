@@ -14,7 +14,7 @@
 		{
 			"binding": "DB",
 			"database_name": "movitech-db",
-			"database_id": "local-dev-movitech-db",
+			"database_id": "0eaf8a33-3163-4c7d-a013-d85c1e0844ae",
 			"migrations_dir": "drizzle"
 		}
 	]

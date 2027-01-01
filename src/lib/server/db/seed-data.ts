@@ -56,7 +56,7 @@ export const SEED_PROJECTS: NewProject[] = [
 			'Google Apps Script'
 		]),
 		repoUrl: null,
-		liveUrl: null,
+		liveUrl: 'https://kaziradar.getmovitech.com',
 		imageUrl: '/images/showcase-network-cabinet.jpg',
 		uiFragmentType: null,
 		featured: 1,
@@ -140,7 +140,7 @@ export const SEED_PROJECTS: NewProject[] = [
 			'M-Pesa Daraja'
 		]),
 		repoUrl: null,
-		liveUrl: null,
+		liveUrl: 'https://pos.getmovitech.com',
 		imageUrl: '/images/hero-systems-light.jpg',
 		uiFragmentType: null,
 		featured: 0,
