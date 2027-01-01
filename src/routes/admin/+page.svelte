@@ -73,28 +73,65 @@
 		{/if}
 	</section>
 
-	<section class="panel-card">
-		<h2>Availability & site settings</h2>
-		{#if form?.saved}
-			<p class="saved-banner">Settings updated on getmovitech.com.</p>
-		{/if}
-		<form method="POST" action="?/updateAvailability" class="settings-form">
-			<label>
-				<span>Public availability line</span>
-				<input
-					type="text"
-					name="availability_status"
-					value={data.settings.availability_status ?? ''}
-					required
-				/>
-			</label>
-			<label>
-				<span>Location</span>
-				<input type="text" name="location" value={data.settings.location ?? 'Nairobi, Kenya'} required />
-			</label>
-			<button type="submit" class="btn-primary">Save settings</button>
-		</form>
-	</section>
+	<div class="right-rail">
+		<section class="panel-card">
+			<h2>Availability & site settings</h2>
+			{#if form?.saved}
+				<p class="saved-banner">Settings updated on getmovitech.com.</p>
+			{/if}
+			<form method="POST" action="?/updateAvailability" class="settings-form">
+				<label>
+					<span>Public availability line</span>
+					<input
+						type="text"
+						name="availability_status"
+						value={data.settings.availability_status ?? ''}
+						required
+					/>
+				</label>
+				<label>
+					<span>Location</span>
+					<input type="text" name="location" value={data.settings.location ?? 'Nairobi, Kenya'} required />
+				</label>
+				<button type="submit" class="btn-primary">Save settings</button>
+			</form>
+		</section>
+
+		<section class="panel-card">
+			<h2>Admin account & password</h2>
+			<p class="sub">Update your login email or rotate your password. Changing your password signs out other devices.</p>
+			{#if form?.credError}
+				<p class="error-banner" role="alert">{form.credError}</p>
+			{/if}
+			{#if form?.credSaved}
+				<p class="saved-banner" role="status">Admin credentials updated in Cloudflare D1.</p>
+			{/if}
+			<form method="POST" action="?/changeCredentials" class="settings-form">
+				<label>
+					<span>Admin email</span>
+					<input
+						type="email"
+						name="new_email"
+						value={data.adminUser?.email ?? 'moses@getmovitech.com'}
+						required
+					/>
+				</label>
+				<label>
+					<span>Current password</span>
+					<input type="password" name="current_password" required autocomplete="current-password" />
+				</label>
+				<label>
+					<span>New password (min 8 chars)</span>
+					<input type="password" name="new_password" minlength="8" autocomplete="new-password" placeholder="Leave blank to keep current" />
+				</label>
+				<label>
+					<span>Confirm new password</span>
+					<input type="password" name="confirm_password" minlength="8" autocomplete="new-password" />
+				</label>
+				<button type="submit" class="btn-primary">Update credentials</button>
+			</form>
+		</section>
+	</div>
 </div>
 
 <style>
@@ -238,10 +275,24 @@
 		font-size: 0.82rem;
 	}
 
+	.right-rail {
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+	}
+
 	.saved-banner {
 		margin-top: 0.75rem;
 		padding: 0.6rem 0.85rem;
 		background: var(--accent-tint-100);
+		font-size: 0.85rem;
+	}
+
+	.error-banner {
+		margin-top: 0.75rem;
+		padding: 0.6rem 0.85rem;
+		background: var(--danger-tint);
+		color: var(--danger);
 		font-size: 0.85rem;
 	}
 

@@ -75,6 +75,45 @@ export function slugify(text: string): string {
 		.replace(/^-+|-+$/g, '');
 }
 
+export interface PasswordChangeInput {
+	currentPassword: string;
+	newEmail?: string;
+	newPassword?: string;
+	confirmPassword?: string;
+}
+
+export function validatePasswordChange(input: PasswordChangeInput): {
+	ok: boolean;
+	error?: string;
+} {
+	if (!input.currentPassword) {
+		return { ok: false, error: 'Enter your current password to confirm changes.' };
+	}
+
+	const newEmail = (input.newEmail ?? '').trim().toLowerCase();
+	const newPassword = input.newPassword ?? '';
+	const confirmPassword = input.confirmPassword ?? '';
+
+	if (!newEmail && !newPassword) {
+		return { ok: false, error: 'Enter a new email or a new password to update.' };
+	}
+
+	if (newEmail && !EMAIL_RE.test(newEmail)) {
+		return { ok: false, error: 'Enter a valid admin email address.' };
+	}
+
+	if (newPassword) {
+		if (newPassword.length < 8) {
+			return { ok: false, error: 'New password must be at least 8 characters long.' };
+		}
+		if (newPassword !== confirmPassword) {
+			return { ok: false, error: 'New password and confirmation do not match.' };
+		}
+	}
+
+	return { ok: true };
+}
+
 // Live Workbench Model 1: Data Cleaning & Automation ROI Estimator
 // Grounded in Moses's real 65% data-cleaning time reduction across 800+ schools
 export interface DataRoiInput {

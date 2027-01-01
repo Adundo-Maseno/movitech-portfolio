@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
 	validateInquiry,
+	validatePasswordChange,
 	isValidSlug,
 	slugify,
 	calculateDataRoi,
@@ -93,5 +94,30 @@ describe('Web Crypto PBKDF2 auth', () => {
 	it('generates 64-char hex session tokens', () => {
 		const token = generateSessionToken();
 		expect(token).toMatch(/^[0-9a-f]{64}$/);
+	});
+
+	it('validates admin credential changes', () => {
+		expect(
+			validatePasswordChange({
+				currentPassword: 'old',
+				newPassword: 'short',
+				confirmPassword: 'short'
+			}).ok
+		).toBe(false);
+		expect(
+			validatePasswordChange({
+				currentPassword: 'old',
+				newPassword: 'StrongPassword2027!',
+				confirmPassword: 'MismatchPassword!'
+			}).ok
+		).toBe(false);
+		expect(
+			validatePasswordChange({
+				currentPassword: 'old',
+				newEmail: 'moses@getmovitech.com',
+				newPassword: 'StrongPassword2027!',
+				confirmPassword: 'StrongPassword2027!'
+			}).ok
+		).toBe(true);
 	});
 });
