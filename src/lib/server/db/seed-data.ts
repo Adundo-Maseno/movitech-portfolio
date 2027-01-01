@@ -121,31 +121,55 @@ export const SEED_PROJECTS: NewProject[] = [
 		updatedAt: now - 5 * day
 	},
 	{
-		slug: 'biashara-pos-erp',
-		title: 'BiasharaPOS & ERP',
-		clientOrOrg: 'MoviTech Enterprise',
+		slug: 'ae-survey',
+		title: 'AE Survey Platform',
+		clientOrOrg: 'Agri-Experience Ltd',
 		category: 'web-apps',
 		year: '2026',
 		summary:
-			'Kenyan multi-vertical POS and ERP engineered with Svelte 5, Fastify, PostgreSQL 16 Row-Level Security (RLS), KRA eTIMS tax compliance, and M-Pesa Daraja payments.',
+			'Enterprise offline-first agricultural field enumeration and cloud survey platform with 3-tier PIN RBAC (HQ Operations Admin, Regional Supervisor, Field Enumerator), a 15-question-type survey builder, and Google Apps Script + Google Sheets backend.',
 		problem:
-			'Growing Kenyan multi-branch businesses need strict tenant isolation, KRA eTIMS fiscal invoice integration, and automated M-Pesa reconciliation in one unified ERP.',
+			'Multi-region agricultural enumeration teams needed structured role separation between HQ admins, supervisors, and field enumerators while supporting complex cascading questions offline.',
 		solution:
-			'Designed a multi-tenant Svelte 5 + Fastify backend backed by PostgreSQL 16 RLS policies, native M-Pesa Daraja STK/C2B hooks, and eTIMS-ready invoicing workflows.',
-		impactMetric: 'Multi-tenant PostgreSQL RLS + KRA eTIMS & M-Pesa Daraja',
+			'Engineered an offline-first operations portal and field survey app deployed on Cloudflare Pages (`ae-survey.pages.dev`) with 4-digit PIN role gating, 15 question types, and automated Google Sheets synchronization.',
+		impactMetric: '3-tier RBAC offline field survey suite with 15 question types',
 		stackJson: JSON.stringify([
-			'Svelte 5',
-			'Fastify',
-			'PostgreSQL 16 RLS',
-			'KRA eTIMS',
-			'M-Pesa Daraja'
+			'JavaScript',
+			'Cloudflare Pages',
+			'Google Apps Script',
+			'Google Sheets',
+			'Offline-First RBAC'
 		]),
-		repoUrl: null,
-		liveUrl: 'https://pos.getmovitech.com',
-		imageUrl: '/images/hero-systems-light.jpg',
+		repoUrl: 'https://github.com/Adundo-Maseno/AE_Survery',
+		liveUrl: 'https://ae-survey.pages.dev',
+		imageUrl: '/images/showcase-agritech-field.jpg',
 		uiFragmentType: null,
 		featured: 0,
 		sortOrder: 5,
+		published: 1,
+		createdAt: now - 14 * day,
+		updatedAt: now - 2 * day
+	},
+	{
+		slug: 'agri-experience-website',
+		title: 'Agri-Experience Corporate Website',
+		clientOrOrg: 'Agri-Experience Ltd',
+		category: 'web-apps',
+		year: '2026',
+		summary:
+			'Official multilingual (i18n) corporate web platform for Agri-Experience, an African agricultural consulting firm transforming seed systems and value chains across 20+ African countries.',
+		problem:
+			'Agri-Experience needed a modern, fast, multilingual web presence capable of presenting complex pan-African agricultural advisory work alongside reliable client inquiry and email workflows.',
+		solution:
+			'Built and maintained the TypeScript corporate web platform with structured internationalization (i18n), responsive editorial layouts, and automated email/contact integration.',
+		impactMetric: 'Live multilingual corporate site serving 20+ African countries',
+		stackJson: JSON.stringify(['TypeScript', 'Internationalization (i18n)', 'Email Integration', 'Responsive Web']),
+		repoUrl: 'https://github.com/Adundo-Maseno/AE-website-main',
+		liveUrl: 'https://agri-experience.com',
+		imageUrl: '/images/hero-systems-light.jpg',
+		uiFragmentType: null,
+		featured: 0,
+		sortOrder: 6,
 		published: 1,
 		createdAt: now - 18 * day,
 		updatedAt: now - 3 * day
