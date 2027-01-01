@@ -164,16 +164,9 @@ async function getLocalSqliteDb(adminEmail?: string, adminPassword?: string): Pr
 
 export async function getDb(platform?: App.Platform): Promise<AppDatabase> {
 	if (platform?.env?.DB) {
-		const d1 = platform.env.DB;
-		const db = drizzleD1(d1, { schema }) as unknown as AppDatabase;
-		if (!d1Seeded) {
-			for (const stmt of DDL_STATEMENTS) {
-				await d1.prepare(stmt).run();
-			}
-			await ensureSeeded(db, platform.env.ADMIN_EMAIL, platform.env.ADMIN_PASSWORD);
-			d1Seeded = true;
-		}
-		return db;
+		// Production Cloudflare D1: schema & seed are managed via Wrangler migrations,
+		// avoiding cold-start DDL latency and never overwriting admin edits.
+		return drizzleD1(platform.env.DB, { schema }) as unknown as AppDatabase;
 	}
 	return getLocalSqliteDb(platform?.env?.ADMIN_EMAIL, platform?.env?.ADMIN_PASSWORD);
 }

@@ -1,53 +1,61 @@
 /*
  * MoviTech / Moses Adundo (getmovitech.com)
- * Direction: The name as a monument (name-as-monument)
- * Palette: Bone, green, chocolate (#e5e1d8 / #dad5ca / #2a1d17 / #6b5b51 / #456f3a)
- * Typography: Boska (display) + Jost (body/UI)
- * Craft floor: zero gradients, zero glass, zero shadows at rest, zero eyebrows, zero 01/02/03
+ * Precision Systems Engineering Design System
+ * Typography: Archivo (display) + IBM Plex Sans (body/UI) + IBM Plex Mono (telemetry/code)
+ * Palette: Mineral Chalk (#f4f5f2), Carbon Graphite (#111412), Signal Emerald (#14532d)
  */
 
 :root {
-	/* Palette */
-	--bg: #e5e1d8;
-	--surface: #dad5ca;
-	--surface-strong: #cfc9bc;
-	--ink: #2a1d17;
-	--muted: #5a4b42;
-	--accent: #456f3a;
-	--accent-hover: #36592d;
-	--accent-ink: #ffffff;
-	--field-1: #456f3a;
-	--field-1-ink: #ffffff;
-	--inverse-bg: #2a1d17;
-	--inverse-surface: #362720;
-	--inverse-ink: #e5e1d8;
-	--inverse-muted: #c2b6aa;
+	/* Core Surface & Ink */
+	--bg: #f4f5f2;
+	--surface: #e9ece6;
+	--surface-strong: #dde2da;
+	--border: rgba(17, 20, 18, 0.12);
+	--border-strong: rgba(17, 20, 18, 0.24);
+	--ink: #111412;
+	--muted: #4b534d;
 
-	/* App/UI tint ladder (for data-ui & /admin) */
-	--accent-tint-50: #eff4ed;
-	--accent-tint-100: #dce8d8;
-	--accent-tint-200: #bdd4b6;
-	--ui-ground: #f4f4f2;
+	/* Signal Accent (Kenyan Forest Emerald — 8.6:1 on --bg) */
+	--accent: #14532d;
+	--accent-hover: #0e3d21;
+	--accent-ink: #ffffff;
+	--field-1: #14532d;
+	--field-1-ink: #ffffff;
+
+	/* Inverse Obsidian Console */
+	--inverse-bg: #0e1110;
+	--inverse-surface: #171c1a;
+	--inverse-border: #6f7c74;
+	--inverse-ink: #f4f5f2;
+	--inverse-muted: #a6b0a9;
+
+	/* App / UI Tint Ladder (Workbench & /admin) */
+	--accent-tint-50: #edf6f0;
+	--accent-tint-100: #d9ece0;
+	--accent-tint-200: #b2d8c0;
+	--ui-ground: #f4f5f2;
 	--ui-surface: #ffffff;
-	--ui-border: #d5cfc3;
+	--ui-border: #cfd5ce;
 	--danger: #9f2d20;
 	--danger-tint: #faeae8;
 
 	/* Typography */
-	--font-display: 'Boska', Georgia, 'Times New Roman', serif;
-	--font-body: 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	--font-display: 'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	--font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	--font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
 	/* 5-step disciplined type scale */
 	--step-small: 0.875rem;
-	--step-body: 1.125rem;
-	--step-lead: 1.375rem;
-	--step-head: clamp(2rem, 3.2vw, 3.25rem);
-	--step-display: clamp(2.9rem, 11.2vw, 11.25rem);
+	--step-body: 1.0625rem;
+	--step-lead: 1.3125rem;
+	--step-head: clamp(1.85rem, 3vw, 2.75rem);
+	--step-display: clamp(2.75rem, 7.2vw, 6.25rem);
 
 	/* Frame & rhythm */
-	--gutter: clamp(1.25rem, 2.2vw, 2rem);
-	--section-gap: clamp(5rem, 9vw, 9.5rem);
-	--radius: 0px;
+	--max-width: 1280px;
+	--gutter: clamp(1.25rem, 3vw, 2.5rem);
+	--section-gap: clamp(4.5rem, 8vw, 7.5rem);
+	--radius: 2px;
 	--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -61,10 +69,10 @@ html {
 	background-color: var(--bg);
 	color: var(--ink);
 	font-family: var(--font-body);
-	font-size: 16px;
+	font-size: 100%;
 	line-height: 1.55;
 	-webkit-font-smoothing: antialiased;
-	text-rendering: optimizeLegibility;
+	-moz-osx-font-smoothing: grayscale;
 	scroll-behavior: smooth;
 }
 
@@ -75,7 +83,6 @@ body {
 	overflow-x: clip;
 }
 
-/* Browser surface theming (impeccable craft floor) */
 ::selection {
 	background-color: var(--accent);
 	color: var(--accent-ink);
@@ -86,10 +93,22 @@ body {
 	outline-offset: 3px;
 }
 
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
 a {
 	color: inherit;
 	text-decoration-thickness: 1px;
-	text-underline-offset: 0.2em;
+	text-underline-offset: 0.22em;
 }
 
 img,
@@ -124,9 +143,10 @@ h1,
 h2,
 h3 {
 	font-family: var(--font-display);
-	font-weight: 500;
-	letter-spacing: -0.02em;
-	line-height: 0.98;
+	font-weight: 600;
+	letter-spacing: -0.025em;
+	line-height: 1.08;
+	text-rendering: optimizeLegibility;
 	text-wrap: balance;
 }
 
@@ -135,6 +155,11 @@ p {
 }
 
 .tabular {
+	font-variant-numeric: tabular-nums;
+}
+
+.mono {
+	font-family: var(--font-mono);
 	font-variant-numeric: tabular-nums;
 }
 
@@ -153,13 +178,15 @@ p {
 	left: var(--gutter);
 }
 
-/* Consistent outer frame */
+/* Centered container with consistent outer margins */
 .frame {
 	width: 100%;
+	max-width: var(--max-width);
+	margin-inline: auto;
 	padding-inline: var(--gutter);
 }
 
-/* Flat square button — single button shape across the entire site */
+/* Primary & inverse buttons */
 .btn-primary {
 	display: inline-flex;
 	align-items: center;
@@ -169,7 +196,7 @@ p {
 	color: var(--accent-ink);
 	border: none;
 	border-radius: var(--radius);
-	padding: 0.85rem 1.5rem;
+	padding: 0.8rem 1.45rem;
 	min-height: 44px;
 	font-family: var(--font-body);
 	font-size: var(--step-small);
@@ -177,21 +204,23 @@ p {
 	text-decoration: none;
 	cursor: pointer;
 	transition:
-		background-color 220ms var(--ease-out-expo),
-		transform 220ms var(--ease-out-expo);
+		background-color 180ms var(--ease-out-expo),
+		transform 150ms var(--ease-out-expo);
 }
 
-.btn-primary:hover {
-	background-color: var(--accent-hover);
-	transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+	.btn-primary:hover {
+		background-color: var(--accent-hover);
+		transform: translateY(-1px);
+	}
 }
 
 .btn-primary:active {
-	transform: translateY(0);
+	transform: scale(0.98);
 }
 
 .btn-primary:disabled {
-	opacity: 0.6;
+	opacity: 0.55;
 	cursor: not-allowed;
 	transform: none;
 }
@@ -201,11 +230,11 @@ p {
 	align-items: center;
 	justify-content: center;
 	gap: 0.5rem;
-	background-color: var(--bg);
-	color: var(--ink);
+	background-color: var(--inverse-ink);
+	color: var(--inverse-bg);
 	border: none;
 	border-radius: var(--radius);
-	padding: 0.8rem 1.4rem;
+	padding: 0.8rem 1.45rem;
 	min-height: 44px;
 	font-family: var(--font-body);
 	font-size: var(--step-small);
@@ -213,65 +242,53 @@ p {
 	text-decoration: none;
 	cursor: pointer;
 	transition:
-		background-color 220ms var(--ease-out-expo),
-		color 220ms var(--ease-out-expo),
-		transform 220ms var(--ease-out-expo);
+		background-color 180ms var(--ease-out-expo),
+		color 180ms var(--ease-out-expo),
+		transform 150ms var(--ease-out-expo);
 }
 
-.btn-inverse:hover {
-	background-color: var(--accent);
-	color: var(--accent-ink);
-	transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+	.btn-inverse:hover {
+		background-color: var(--accent);
+		color: var(--accent-ink);
+		transform: translateY(-1px);
+	}
 }
 
-/* Entrance animations (visible by default if JS fails; progressive enhancement) */
+.btn-inverse:active {
+	transform: scale(0.98);
+}
+
+.btn-inverse:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+	transform: none;
+}
+
+/* Progressive scroll reveal (always visible if JS fails or keyboard focuses inside) */
 [data-reveal] {
 	transition:
-		opacity 700ms var(--ease-out-expo),
-		transform 700ms var(--ease-out-expo);
-	will-change: transform, opacity;
+		opacity 520ms var(--ease-out-expo),
+		transform 520ms var(--ease-out-expo);
 }
 
 .js-ready [data-reveal]:not(.is-visible) {
 	opacity: 0;
-	transform: translateY(24px);
+	transform: translateY(18px);
 }
 
-.js-ready [data-reveal].is-visible {
+.js-ready [data-reveal].is-visible,
+.js-ready [data-reveal]:focus-within {
 	opacity: 1;
 	transform: translateY(0);
-}
-
-@keyframes heroRise {
-	from {
-		opacity: 0;
-		transform: translateY(22px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
-
-@keyframes heroDrift {
-	from {
-		transform: scale(1);
-	}
-	to {
-		transform: scale(1.045);
-	}
 }
 
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;
 	}
-	*,
-	*::before,
-	*::after {
-		animation-duration: 0.01ms !important;
-		animation-iteration-count: 1 !important;
-		transition-duration: 0.01ms !important;
+	[data-reveal] {
+		transition: opacity 150ms ease;
 	}
 	.js-ready [data-reveal]:not(.is-visible) {
 		opacity: 1;

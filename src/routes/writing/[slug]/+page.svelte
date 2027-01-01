@@ -10,6 +10,15 @@
 			.filter(Boolean)
 	);
 
+	function parseInline(text: string): Array<{ text: string; bold: boolean }> {
+		const parts = text.split(/(\*\*[^*]+\*\*)/g).filter(Boolean);
+		return parts.map((part) =>
+			part.startsWith('**') && part.endsWith('**')
+				? { text: part.slice(2, -2), bold: true }
+				: { text: part, bold: false }
+		);
+	}
+
 	function formatDate(ts: number): string {
 		return new Date(ts).toLocaleDateString('en-KE', {
 			year: 'numeric',
@@ -55,17 +64,29 @@
 				{:else if block.startsWith('- ')}
 					<ul>
 						{#each block.split('\n') as item}
-							<li>{item.replace(/^-\s+/, '').replace(/\*\*/g, '')}</li>
+							<li>
+								{#each parseInline(item.replace(/^-\s+/, '')) as seg}
+									{#if seg.bold}<strong>{seg.text}</strong>{:else}{seg.text}{/if}
+								{/each}
+							</li>
 						{/each}
 					</ul>
 				{:else if /^\d+\.\s/.test(block)}
 					<ol>
 						{#each block.split('\n') as item}
-							<li>{item.replace(/^\d+\.\s+/, '').replace(/\*\*/g, '')}</li>
+							<li>
+								{#each parseInline(item.replace(/^\d+\.\s+/, '')) as seg}
+									{#if seg.bold}<strong>{seg.text}</strong>{:else}{seg.text}{/if}
+								{/each}
+							</li>
 						{/each}
 					</ol>
 				{:else}
-					<p>{block}</p>
+					<p>
+						{#each parseInline(block) as seg}
+							{#if seg.bold}<strong>{seg.text}</strong>{:else}{seg.text}{/if}
+						{/each}
+					</p>
 				{/if}
 			{/each}
 		</div>

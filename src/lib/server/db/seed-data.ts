@@ -1,6 +1,7 @@
 import type { NewArticle, NewProject } from './schema';
 
-const now = Date.now();
+// Static UTC anchor (Cloudflare Workers freezes top-level Date.now() to 0)
+const now = Date.UTC(2026, 11, 31, 12, 0, 0);
 const day = 1000 * 60 * 60 * 24;
 
 export const SEED_PROJECTS: NewProject[] = [

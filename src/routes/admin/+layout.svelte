@@ -25,7 +25,7 @@
 	{@render children()}
 {:else}
 	<div class="admin-shell">
-		<aside class="sidebar">
+		<div class="sidebar">
 			<div class="sidebar-brand">
 				<a href="/admin">MoviTech Console</a>
 			</div>
@@ -33,6 +33,11 @@
 				{#each navItems as item}
 					<a
 						href={item.href}
+						aria-current={(item.href === '/admin'
+							? $page.url.pathname === '/admin'
+							: $page.url.pathname.startsWith(item.href))
+							? 'page'
+							: undefined}
 						class={(item.href === '/admin'
 							? $page.url.pathname === '/admin'
 							: $page.url.pathname.startsWith(item.href))
@@ -47,7 +52,7 @@
 			<div class="sidebar-footer">
 				<a href="/" target="_blank" rel="noreferrer" class="ext-link">
 					<ExternalLink size={15} aria-hidden="true" />
-					<span>View getmovitech.com</span>
+					<span>View getmovitech.com<span class="sr-only"> (opens in new tab)</span></span>
 				</a>
 				<form method="POST" action="/admin/logout">
 					<button type="submit" class="logout-btn">
@@ -56,7 +61,7 @@
 					</button>
 				</form>
 			</div>
-		</aside>
+		</div>
 
 		<div class="admin-main-col">
 			<header class="topbar">

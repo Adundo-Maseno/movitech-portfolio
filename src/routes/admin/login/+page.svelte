@@ -27,7 +27,8 @@
 					type="email"
 					name="email"
 					required
-					value={form?.email ?? 'moses@getmovitech.com'}
+					value={form?.email ?? ''}
+					placeholder="admin@getmovitech.com"
 					autocomplete="username"
 				/>
 			</label>

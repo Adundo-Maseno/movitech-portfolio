@@ -52,7 +52,17 @@
 
 	{#if data.project.imageUrl}
 		<figure class="case-hero-media">
-			<img src={data.project.imageUrl} alt={data.project.title} width="1440" height="720" />
+			<picture>
+				<source srcset={data.project.imageUrl.replace(/\.jpg$/, '.avif')} type="image/avif" />
+				<source srcset={data.project.imageUrl.replace(/\.jpg$/, '.webp')} type="image/webp" />
+				<img
+					src={data.project.imageUrl}
+					alt={data.project.title}
+					width="1344"
+					height="756"
+					fetchpriority="high"
+				/>
+			</picture>
 		</figure>
 	{/if}
 
@@ -90,7 +100,7 @@
 	{#if data.project.uiFragmentType === 'rfp-hunter' || data.project.uiFragmentType === 'uic-validator'}
 		<section class="case-workbench" aria-labelledby="live-model-heading">
 			<h2 id="live-model-heading">Interactive operational model</h2>
-			<Workbench />
+			<Workbench initialTab={data.project.uiFragmentType === 'rfp-hunter' ? 'rfp' : 'roi'} />
 		</section>
 	{/if}
 
@@ -251,7 +261,6 @@
 
 	.more-work {
 		margin-top: 5rem;
-		padding-top: 2.5rem;
 		background: var(--surface);
 		padding: 2rem;
 	}
