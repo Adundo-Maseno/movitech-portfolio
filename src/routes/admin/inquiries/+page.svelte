@@ -6,6 +6,14 @@
 		filter === 'all' ? data.inquiries : data.inquiries.filter((i) => i.status === filter)
 	);
 
+	function formatJson(raw: string): string {
+		try {
+			return JSON.stringify(JSON.parse(raw), null, 2);
+		} catch {
+			return raw;
+		}
+	}
+
 	function fmtDate(ts: number): string {
 		return new Date(ts).toLocaleString('en-KE', {
 			month: 'short',
@@ -26,9 +34,14 @@
 		<h1>Inquiries inbox</h1>
 		<p class="sub tabular">{filtered.length} shown of {data.inquiries.length} total</p>
 	</div>
-	<div class="tabs" role="tablist">
+	<div class="tabs" role="group" aria-label="Filter inquiries by status">
 		{#each ['all', 'new', 'read', 'replied', 'archived'] as const as tab}
-			<button type="button" class={filter === tab ? 'active' : ''} onclick={() => (filter = tab)}>
+			<button
+				type="button"
+				aria-pressed={filter === tab}
+				class={filter === tab ? 'active' : ''}
+				onclick={() => (filter = tab)}
+			>
 				{tab}
 			</button>
 		{/each}
@@ -57,14 +70,14 @@
 				{#if item.calculatorContextJson}
 					<details class="calc-details">
 						<summary>Attached workbench estimate JSON</summary>
-						<pre>{item.calculatorContextJson}</pre>
+						<pre>{formatJson(item.calculatorContextJson)}</pre>
 					</details>
 				{/if}
 
 				<footer class="inq-actions">
 					<form method="POST" action="?/updateStatus">
 						<input type="hidden" name="id" value={item.id} />
-						<select name="status" value={item.status}>
+						<select name="status" value={item.status} aria-label="Inquiry status">
 							<option value="new">new</option>
 							<option value="read">read</option>
 							<option value="replied">replied</option>
@@ -72,7 +85,13 @@
 						</select>
 						<button type="submit" class="tbl-btn">Update status</button>
 					</form>
-					<form method="POST" action="?/delete">
+					<form
+						method="POST"
+						action="?/delete"
+						onsubmit={(e) => {
+							if (!confirm(`Delete inquiry from "${item.name}" permanently?`)) e.preventDefault();
+						}}
+					>
 						<input type="hidden" name="id" value={item.id} />
 						<button type="submit" class="tbl-btn danger">Delete</button>
 					</form>
@@ -184,10 +203,11 @@
 		padding: 0.3rem 0.5rem;
 	}
 	.tbl-btn {
-		padding: 0.35rem 0.65rem;
+		min-height: 38px;
+		padding: 0.4rem 0.75rem;
 		border: 1px solid var(--ui-border);
 		background: var(--ui-surface);
-		font-size: 0.82rem;
+		font-size: 0.84rem;
 		cursor: pointer;
 	}
 	.tbl-btn.danger {

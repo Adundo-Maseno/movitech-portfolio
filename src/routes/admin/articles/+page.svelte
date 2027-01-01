@@ -41,6 +41,7 @@
 	</form>
 {/if}
 
+<div class="table-wrap">
 <table class="data-table">
 	<thead>
 		<tr>
@@ -69,7 +70,13 @@
 						<input type="hidden" name="published" value={a.published} />
 						<button type="submit" class="tbl-btn">{a.published === 1 ? 'Unpublish' : 'Publish'}</button>
 					</form>
-					<form method="POST" action="?/delete">
+					<form
+						method="POST"
+						action="?/delete"
+						onsubmit={(e) => {
+							if (!confirm(`Delete article "${a.title}" permanently?`)) e.preventDefault();
+						}}
+					>
 						<input type="hidden" name="id" value={a.id} />
 						<button type="submit" class="tbl-btn danger">Delete</button>
 					</form>
@@ -78,6 +85,7 @@
 		{/each}
 	</tbody>
 </table>
+</div>
 
 <style>
 	.head-row {
@@ -178,11 +186,17 @@
 		justify-content: flex-end;
 		gap: 0.45rem;
 	}
+	.table-wrap {
+		width: 100%;
+		overflow-x: auto;
+	}
+
 	.tbl-btn {
-		padding: 0.35rem 0.65rem;
+		min-height: 38px;
+		padding: 0.4rem 0.75rem;
 		border: 1px solid var(--ui-border);
 		background: var(--ui-surface);
-		font-size: 0.82rem;
+		font-size: 0.84rem;
 		cursor: pointer;
 	}
 	.tbl-btn.danger {
