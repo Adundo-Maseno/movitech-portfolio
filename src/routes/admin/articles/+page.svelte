@@ -59,7 +59,7 @@
 				</td>
 				<td>{a.topic}</td>
 				<td>
-					<span class="badge" class:draft={a.published === 0}>
+					<span class={a.published === 0 ? 'badge draft' : 'badge'}>
 						{a.published === 1 ? 'Published' : 'Draft'}
 					</span>
 				</td>

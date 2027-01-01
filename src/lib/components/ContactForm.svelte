@@ -99,13 +99,13 @@
 		<div class="form-row">
 			<label class="field">
 				<span>Your name</span>
-				<input type="text" required bind:value={name} placeholder="e.g. Wanjiku Kamau" />
+				<input type="text" required bind:value={name} placeholder="Full name" />
 				{#if fieldErrors.name}<small class="err">{fieldErrors.name}</small>{/if}
 			</label>
 
 			<label class="field">
 				<span>Email address</span>
-				<input type="email" required bind:value={email} placeholder="you@organization.org" />
+				<input type="email" required bind:value={email} placeholder="name@organization.org" />
 				{#if fieldErrors.email}<small class="err">{fieldErrors.email}</small>{/if}
 			</label>
 		</div>
@@ -143,7 +143,7 @@
 				<Send size={15} aria-hidden="true" />
 				<span>{submitting ? 'Sending inquiry…' : 'Send inquiry'}</span>
 			</button>
-			<span class="form-note">Stored securely in MoviTech D1 inbox.</span>
+			<span class="form-note">Replies from Nairobi within one business day.</span>
 		</div>
 	</form>
 {/if}
@@ -185,7 +185,7 @@
 		border: 1px solid #513e34;
 		padding: 0.72rem 0.9rem;
 		min-height: 44px;
-		font-size: 0.95rem;
+		font-size: var(--step-body);
 		border-radius: 0;
 	}
 

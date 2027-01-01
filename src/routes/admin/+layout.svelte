@@ -31,11 +31,14 @@
 			</div>
 			<nav class="sidebar-nav" aria-label="Admin navigation">
 				{#each navItems as item}
-					{@const active =
-						item.href === '/admin'
+					<a
+						href={item.href}
+						class={(item.href === '/admin'
 							? $page.url.pathname === '/admin'
-							: $page.url.pathname.startsWith(item.href)}
-					<a href={item.href} class:active>
+							: $page.url.pathname.startsWith(item.href))
+							? 'active'
+							: ''}
+					>
 						<item.icon size={16} aria-hidden="true" />
 						<span>{item.label}</span>
 					</a>

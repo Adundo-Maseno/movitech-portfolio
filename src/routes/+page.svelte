@@ -60,6 +60,25 @@
 		el?.scrollIntoView({ behavior: 'smooth' });
 	}
 
+	const measuredOutcomes = [
+		{
+			figure: '65%',
+			label: 'Faster data cleaning across 800+ Homa Bay County schools via Python UIC validation.'
+		},
+		{
+			figure: '33',
+			label: 'Live African and global donor feeds scored automatically in RFP Hunter v6.'
+		},
+		{
+			figure: '500+',
+			label: 'Users supported and 200+ secured Windows workstations deployed across nine sub-counties.'
+		},
+		{
+			figure: '8',
+			label: 'Kenyan business verticals running offline-first inside MovitechPOS across desktop and Android.'
+		}
+	];
+
 	const capabilities = [
 		{
 			title: 'Data Analysis & Reconciliation',
@@ -83,7 +102,7 @@
 			title: 'Grounded AI & Workflow Automation',
 			open: false,
 			items: [
-				{ name: 'Grounded AI RFP scoring & opportunity alerts', detail: 'AfDB, IFAD, AGRA, ReliefWeb' },
+				{ name: 'Grounded AI RFP scoring & opportunity alerts', detail: '33 donor portals' },
 				{ name: 'Google Apps Script & Python internal tools', detail: 'Leave, TaskFlow, Finance' },
 				{ name: 'Approval routing & notification workflows', detail: 'Zero manual email chains' }
 			]
@@ -110,8 +129,8 @@
 			title: 'Web Applications & Staff Training',
 			open: false,
 			items: [
-				{ name: 'Progressive Web Apps & custom SvelteKit/Python portals', detail: 'Live Loan PWA & Survey tools' },
-				{ name: 'Corporate website architecture & maintenance', detail: 'Sub-second Core Web Vitals' },
+				{ name: 'SvelteKit, Drizzle ORM, Cloudflare D1 & Tauri v2 apps', detail: 'MovitechPOS & KaziRadar' },
+				{ name: 'Offline-first Progressive Web Apps & portals', detail: 'BomaSphere & Loan PWA' },
 				{ name: 'Hands-on training & operational user guides', detail: '200+ officers & teachers trained' }
 			]
 		}
@@ -159,8 +178,7 @@
 				alt={img.alt}
 				width="1600"
 				height="900"
-				class="hero-img"
-				class:active={heroFrame === i}
+				class={heroFrame === i ? 'hero-img active' : 'hero-img'}
 				fetchpriority={i === 0 ? 'high' : 'auto'}
 			/>
 		{/each}
@@ -184,9 +202,9 @@
 			onclick={() => (mobileMenuOpen = !mobileMenuOpen)}
 		>
 			{#if mobileMenuOpen}
-				<X size={20} aria-hidden="true" />
+				<X size={18} aria-hidden="true" />
 			{:else}
-				<Menu size={20} aria-hidden="true" />
+				<Menu size={18} aria-hidden="true" />
 			{/if}
 			<span>Menu</span>
 		</button>
@@ -215,67 +233,38 @@
 </header>
 
 <main id="main-content">
-	<!-- SECTION 1: INTRO (Editorial practice statement + structured balance) -->
+	<!-- SECTION 1: INTRO & MEASURED OUTCOMES -->
 	<section class="intro-section frame" aria-labelledby="intro-heading">
 		<div class="intro-grid">
 			<div class="intro-col" data-reveal>
 				<h2 id="intro-heading" class="section-heading">Systems built to hold</h2>
 				<p class="intro-lead">
-					Five years across Kenyan public-sector institutions and private agribusiness have taught me one rule: software and data only matter when the team relying on them can trust every number under pressure.
+					Software and data only earn their keep when the team relying on them can trust every figure under pressure.
 				</p>
 				<p>
-					At Agri-Experience Ltd, I administer Microsoft 365 and Google Workspace, build Python and Google Apps Script workflows, and run a grounded AI tool that scores AfDB, IFAD, AGRA, and ReliefWeb tenders in real time.
+					At Agri-Experience Ltd, I run Microsoft 365 and Google Workspace, build Python and SvelteKit workflows, and maintain RFP Hunter v6 across 33 African and global donor feeds.
 				</p>
 				<p>
-					Before that, I supported more than 500 users across nine Homa Bay sub-counties, built Power BI and Tableau dashboards for the Regional Director of Education, and cut school data-cleaning time by 65% across 800+ institutions.
-				</p>
-				<p>
-					Through MoviTech at getmovitech.com, I take on consulting engagements and full-time technical leadership roles.
-					<a href="#contact">Discuss a role or project</a>.
+					Previously at the Ministry of Education in Homa Bay County, I built Power BI and Tableau dashboards for nine sub-counties, supported 500+ users, and cut school data-cleaning time by 65%. {data.settings.availability_status || 'Open for IT, Data & Systems roles and MoviTech consulting'}.
 				</p>
 			</div>
 
-			<aside class="intro-aside" data-reveal data-delay="90" aria-label="Availability and focus">
-				<div class="aside-block" data-reveal data-delay="120">
-					<h3>Current status</h3>
-					<p>{data.settings.availability_status || 'Open for IT, Data & Systems roles and MoviTech consulting'}</p>
-				</div>
-				<div class="aside-block" data-reveal data-delay="180">
-					<h3>Core focus</h3>
-					<p>Business Intelligence, Python & Google Workspace Automation, Grounded AI Tools, Information Security, and Resilient ICT Infrastructure.</p>
-				</div>
-				<div class="aside-block" data-reveal data-delay="240">
-					<h3>Direct channels</h3>
-					<p>
-						<a href="https://e-pos.getmovitech.com/" target="_blank" rel="noreferrer">MovitechPOS (Live)</a><br />
-						<a href="https://rentalpropertymanagement.pages.dev/" target="_blank" rel="noreferrer">BomaSphere PMS (Live)</a><br />
-						<a href="https://github.com/Adundo-Maseno" target="_blank" rel="noreferrer">GitHub (Adundo-Maseno)</a><br />
-						<a href="https://linkedin.com/in/m-adundo" target="_blank" rel="noreferrer">LinkedIn (m-adundo)</a>
-					</p>
-				</div>
-			</aside>
+			<dl class="outcomes-ledger" aria-label="Measured outcomes">
+				{#each measuredOutcomes as item, i}
+					<div class="outcome-row" data-reveal data-delay={80 + i * 60}>
+						<dt class="outcome-figure tabular">{item.figure}</dt>
+						<dd class="outcome-label">{item.label}</dd>
+					</div>
+				{/each}
+			</dl>
 		</div>
 	</section>
 
-	<!-- SECTION 2: WORK (Names as one paragraph with inline frames) -->
-	<section id="work" class="work-section frame" aria-labelledby="work-heading">
-		<h2 id="work-heading" class="section-heading" data-reveal>Selected work</h2>
-		<p class="work-paragraph" data-reveal data-delay="70">
-			{#each data.projects as project, idx}
-				<a href="/work/{project.slug}" class="work-link">
-					<span>{project.title}</span>{#if project.imageUrl && idx < 4}<span class="inline-frame" aria-hidden="true"><img src={project.imageUrl} alt="" width="72" height="48" loading="lazy" /></span>{/if}
-				</a>{#if idx < data.projects.length - 1}<span class="work-sep">, </span>{/if}
-			{/each}
-		</p>
-		<p class="work-footnote" data-reveal data-delay="120">
-			{data.projects.length} production systems & deployments · 2021–2026 · Click any title for architecture and outcomes.
-		</p>
-	</section>
-
-	<!-- SECTION 3: SHOWCASE (Band of unequal panels: flex 5, 2, 3, 2) -->
+	<!-- SECTION 2: FEATURED SYSTEMS (Band of unequal panels: flex 5, 2, 3, 2) -->
 	<section class="showcase-section" aria-labelledby="showcase-heading">
 		<div class="frame showcase-head" data-reveal>
 			<h2 id="showcase-heading" class="section-heading">Featured systems</h2>
+			<a href="/workbench" class="text-link">Open systems workbench</a>
 		</div>
 
 		<div class="panels-band">
@@ -296,13 +285,31 @@
 				</a>
 			{/each}
 		</div>
+	</section>
 
-		<div class="frame showcase-caption-row">
-			<p class="showcase-caption">
-				Hover or open any panel to inspect the problem, architecture, stack, and measurable impact.
-			</p>
-			<a href="/workbench" class="text-link">Open standalone workbench</a>
+	<!-- SECTION 3: SELECTED WORK (Clean 2-column architectural index) -->
+	<section id="work" class="work-section frame" aria-labelledby="work-heading">
+		<div class="work-head" data-reveal>
+			<h2 id="work-heading" class="section-heading">Selected work</h2>
+			<p class="work-count tabular">{data.projects.length} production systems (2021–2026)</p>
 		</div>
+
+		<ul class="work-index">
+			{#each data.projects as project, idx}
+				<li data-reveal data-delay={(idx % 4) * 50}>
+					<a href="/work/{project.slug}" class="work-row">
+						<div class="work-row-main">
+							<span class="work-title">{project.title}</span>
+							<span class="work-client">{project.clientOrOrg}</span>
+						</div>
+						<div class="work-row-meta">
+							<span class="work-impact">{project.impactMetric}</span>
+							<span class="work-year tabular">{project.year}</span>
+						</div>
+					</a>
+				</li>
+			{/each}
+		</ul>
 	</section>
 
 	<!-- SECTION 4: LIVE INTERACTIVE WORKBENCH (Green signature field) -->
@@ -311,7 +318,7 @@
 			<div class="workbench-intro" data-reveal>
 				<h2 id="workbench-heading" class="section-heading on-green">Systems workbench</h2>
 				<p class="workbench-copy">
-					Test two operational models drawn directly from my field work: estimate hours recovered by automating spreadsheet reconciliation, or score a live donor RFP against eligibility criteria.
+					Test two operational models calibrated on real deployments: estimate hours recovered from automated spreadsheet reconciliation, or score a donor RFP against eligibility criteria.
 				</p>
 			</div>
 
@@ -333,7 +340,7 @@
 				</div>
 				<div>
 					<dt>Experience</dt>
-					<dd>5+ years (Gov & Private)</dd>
+					<dd>5+ years (Public & Private)</dd>
 				</div>
 				<div>
 					<dt>Education</dt>
@@ -346,12 +353,12 @@
 			</dl>
 
 			<p class="wide-statement">
-				I bridge the gap between day-to-day IT reliability and executive data clarity. Whether deploying 200 secured Windows workstations, wiring IP CCTV and Yeastar PBX networks, or building Python validators and grounded AI tender tools, my work is measured by downtime avoided and hours returned to teams.
+				I bridge day-to-day IT reliability and executive data clarity. Whether hardening 200 Windows workstations, wiring IP CCTV and Yeastar PBX networks, or shipping SvelteKit, Drizzle, and Python platforms, the measure is downtime avoided and hours returned to teams.
 			</p>
 		</div>
 
 		<div class="about-row record-row" data-reveal data-delay="120">
-			<div class="record-label">Career & credentials</div>
+			<div class="record-label">Career and credentials</div>
 			<div class="record-columns">
 				<ul class="record-list">
 					{#each experienceRecord as item}
@@ -384,7 +391,7 @@
 
 			<div class="bar-stack">
 				{#each capabilities as cap, i}
-					<details class="cap-bar" open={cap.open} data-reveal data-delay={i * 55}>
+					<details class="cap-bar" open={cap.open} data-reveal data-delay={i * 50}>
 						<summary class="cap-summary">
 							<span>{cap.title}</span>
 							<Plus size={18} class="plus-icon" aria-hidden="true" />
@@ -402,7 +409,7 @@
 			</div>
 
 			{#if data.articles.length > 0}
-				<div class="writing-strip" data-reveal data-delay="110">
+				<div class="writing-strip" data-reveal data-delay="100">
 					<div class="writing-head">
 						<h3>Recent writing</h3>
 						<a href="/writing">All articles</a>
@@ -412,7 +419,7 @@
 							<li>
 								<a href="/writing/{article.slug}">
 									<span class="writing-title">{article.title}</span>
-									<span class="writing-meta tabular">{article.topic} · {article.readingTimeMin} min</span>
+									<span class="writing-meta tabular">{article.topic} ({article.readingTimeMin} min)</span>
 								</a>
 							</li>
 						{/each}
@@ -445,7 +452,7 @@
 					<div class="direct-group">
 						<h3>Direct line</h3>
 						<a href="tel:+254708877719" class="tabular">+254 708 877 719</a>
-						<p>Nairobi, Kenya (EAT · UTC+3)</p>
+						<p>Nairobi, Kenya (East Africa Time)</p>
 					</div>
 
 					<div class="direct-group">
@@ -456,8 +463,8 @@
 						<a href="https://linkedin.com/in/m-adundo" target="_blank" rel="noreferrer">
 							LinkedIn <ArrowUpRight size={14} aria-hidden="true" />
 						</a>
-						<a href="https://adundo.pythonanywhere.com" target="_blank" rel="noreferrer">
-							Loan Management PWA <ArrowUpRight size={14} aria-hidden="true" />
+						<a href="https://e-pos.getmovitech.com/" target="_blank" rel="noreferrer">
+							MovitechPOS <ArrowUpRight size={14} aria-hidden="true" />
 						</a>
 					</div>
 				</div>
@@ -481,14 +488,14 @@
 				<a href="#work">Selected work</a>
 				<a href="#workbench">Systems workbench</a>
 				<a href="/writing">Technical writing</a>
-				<a href="#about">Practice & record</a>
+				<a href="#about">Practice and record</a>
 			</div>
 			<div>
 				<p class="col-head">Live products</p>
 				<a href="https://e-pos.getmovitech.com/" target="_blank" rel="noreferrer">MovitechPOS</a>
+				<a href="https://kaziradar.getmovitech.com" target="_blank" rel="noreferrer">KaziRadar</a>
 				<a href="https://rentalpropertymanagement.pages.dev/" target="_blank" rel="noreferrer">BomaSphere PMS</a>
 				<a href="https://adundo.pythonanywhere.com" target="_blank" rel="noreferrer">Loan PWA</a>
-				<a href="https://survey-sigma-azure.vercel.app" target="_blank" rel="noreferrer">Field Survey</a>
 			</div>
 			<div>
 				<p class="col-head">Direct</p>
@@ -514,8 +521,8 @@
 				</text>
 			</svg>
 			<div class="footer-legal">
-				<span>© 2027 Moses Adundo · getmovitech.com</span>
-				<span>Built with SvelteKit, Drizzle ORM & Cloudflare D1 · Architectural visuals generated for MoviTech</span>
+				<span>© 2027 Moses Adundo, getmovitech.com</span>
+				<span>SvelteKit, Drizzle ORM, and Cloudflare D1</span>
 			</div>
 		</div>
 	</div>
@@ -557,16 +564,15 @@
 		animation: heroDrift 14s ease-out forwards;
 	}
 
-	/* Neutral scrim under bottom text band only */
 	.hero-scrim {
 		position: absolute;
 		inset: 0;
 		background: linear-gradient( /* taste-skill-ignore: neutral photo scrim */
 			to top,
-			rgba(22, 15, 11, 0.84) 0%,
-			rgba(22, 15, 11, 0.35) 38%,
-			rgba(22, 15, 11, 0.16) 72%,
-			rgba(22, 15, 11, 0.42) 100%
+			rgba(22, 15, 11, 0.86) 0%,
+			rgba(22, 15, 11, 0.36) 38%,
+			rgba(22, 15, 11, 0.14) 72%,
+			rgba(22, 15, 11, 0.44) 100%
 		);
 	}
 
@@ -582,7 +588,7 @@
 
 	.brand-mark {
 		font-family: var(--font-display);
-		font-size: 1.35rem;
+		font-size: var(--step-lead);
 		font-weight: 500;
 		text-decoration: none;
 		color: #ffffff;
@@ -593,7 +599,7 @@
 		display: flex;
 		align-items: center;
 		gap: 1.75rem;
-		font-size: 0.95rem;
+		font-size: var(--step-small);
 	}
 
 	.nav-links a {
@@ -610,12 +616,13 @@
 	.mobile-menu-btn {
 		display: none;
 		align-items: center;
-		gap: 0.4rem;
-		background: rgba(22, 15, 11, 0.55);
+		gap: 0.45rem;
+		background: rgba(22, 15, 11, 0.6);
 		border: none;
 		color: #ffffff;
 		padding: 0.5rem 0.9rem;
 		min-height: 44px;
+		font-size: var(--step-small);
 		cursor: pointer;
 	}
 
@@ -632,14 +639,14 @@
 	.mobile-drawer a {
 		color: var(--inverse-ink);
 		text-decoration: none;
-		font-size: 1.15rem;
+		font-size: var(--step-lead);
 		padding: 0.35rem 0;
 	}
 
 	.hero-bottom {
 		position: relative;
 		z-index: 2;
-		padding-bottom: clamp(1.25rem, 2.5vw, 2.25rem);
+		padding-bottom: clamp(1.5rem, 2.8vw, 2.5rem);
 		display: flex;
 		flex-direction: column;
 		gap: 1.25rem;
@@ -655,7 +662,7 @@
 
 	.hero-support {
 		max-width: 48ch;
-		font-size: clamp(1.125rem, 1.08rem + 0.25vw, 1.25rem);
+		font-size: var(--step-body);
 		line-height: 1.45;
 		color: #ffffff;
 	}
@@ -663,7 +670,7 @@
 	.monument-title {
 		font-family: var(--font-display);
 		font-weight: 500;
-		font-size: clamp(2.85rem, 11.2vw, 11.5rem);
+		font-size: var(--step-display);
 		line-height: 0.88;
 		letter-spacing: -0.03em;
 		color: #ffffff;
@@ -676,7 +683,7 @@
 	.section-heading {
 		font-size: var(--step-head);
 		color: var(--ink);
-		margin-bottom: 1.5rem;
+		margin-bottom: 1.25rem;
 	}
 
 	.section-heading.on-green {
@@ -687,7 +694,7 @@
 		color: var(--inverse-ink);
 	}
 
-	/* SECTION 1: INTRO */
+	/* SECTION 1: INTRO & MEASURED OUTCOMES */
 	.intro-section {
 		padding-top: var(--section-gap);
 		padding-bottom: var(--section-gap);
@@ -695,7 +702,7 @@
 
 	.intro-grid {
 		display: grid;
-		grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+		grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
 		gap: clamp(2.5rem, 6vw, 6rem);
 		align-items: start;
 	}
@@ -704,7 +711,7 @@
 		max-width: 56ch;
 		display: flex;
 		flex-direction: column;
-		gap: 1.1rem;
+		gap: 1.15rem;
 		font-size: var(--step-body);
 		color: var(--ink);
 	}
@@ -713,102 +720,65 @@
 		color: var(--ink);
 		font-weight: 500;
 		font-size: var(--step-lead);
-		line-height: 1.4;
+		line-height: 1.38;
 	}
 
-	.intro-col a {
-		color: var(--ink);
-		font-weight: 500;
-	}
-
-	.intro-aside {
-		background: var(--surface);
-		padding: clamp(1.5rem, 3vw, 2.25rem);
+	.outcomes-ledger {
 		display: flex;
 		flex-direction: column;
 		gap: 1.5rem;
 	}
 
-	.aside-block h3 {
-		font-family: var(--font-body);
-		font-size: var(--step-small);
-		font-weight: 500;
-		color: var(--muted);
-		margin-bottom: 0.35rem;
-		letter-spacing: 0;
-		line-height: 1.3;
+	.outcome-row {
+		display: grid;
+		grid-template-columns: 96px 1fr;
+		gap: 1.25rem;
+		align-items: baseline;
 	}
 
-	.aside-block p {
-		font-size: 0.98rem;
-		color: var(--ink);
-		line-height: 1.55;
-	}
-
-	/* SECTION 2: WORK (Names as one paragraph) */
-	.work-section {
-		padding-bottom: var(--section-gap);
-	}
-
-	.work-paragraph {
+	.outcome-figure {
 		font-family: var(--font-display);
-		font-size: clamp(1.6rem, 3.1vw, 2.25rem);
-		line-height: 1.32;
-		color: var(--muted);
-		max-width: 100%;
+		font-size: var(--step-lead);
+		font-weight: 500;
+		line-height: 1.1;
+		color: var(--accent);
 	}
 
-	.work-link {
-		color: var(--muted);
-		text-decoration: none;
-		transition: color 220ms var(--ease-out-expo);
-	}
-
-	.work-link:hover {
+	.outcome-label {
+		font-size: var(--step-body);
 		color: var(--ink);
+		line-height: 1.5;
 	}
 
-	.inline-frame {
-		display: inline-block;
-		width: 1.35em;
-		height: 0.85em;
-		margin-left: 0.25em;
-		vertical-align: -0.06em;
-		overflow: hidden;
-		transform-origin: left center;
-		transition: transform 300ms var(--ease-out-expo);
-	}
-
-	.inline-frame img {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-	}
-
-	.work-link:hover .inline-frame {
-		transform: scale(1.28);
-	}
-
-	.work-footnote {
-		margin-top: 1.5rem;
-		font-size: var(--step-small);
-		color: var(--muted);
-	}
-
-	/* SECTION 3: SHOWCASE (Band of unequal panels) */
+	/* SECTION 2: FEATURED SYSTEMS (Band of unequal panels) */
 	.showcase-section {
 		padding-bottom: var(--section-gap);
 	}
 
 	.showcase-head {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 1rem;
 		margin-bottom: 1.5rem;
+	}
+
+	.showcase-head .section-heading {
+		margin-bottom: 0;
+	}
+
+	.text-link {
+		font-size: var(--step-small);
+		font-weight: 500;
+		color: var(--ink);
 	}
 
 	.panels-band {
 		display: flex;
 		width: 100%;
-		height: 64svh;
-		min-height: 400px;
+		height: 66svh;
+		min-height: 420px;
 		max-height: 680px;
 	}
 
@@ -852,19 +822,19 @@
 		position: absolute;
 		inset: 0;
 		background: linear-gradient( /* taste-skill-ignore: neutral photo scrim */
-			to bottom,
-			rgba(22, 15, 11, 0.72) 0%,
-			rgba(22, 15, 11, 0.08) 46%,
-			rgba(22, 15, 11, 0.45) 100%
+			to top,
+			rgba(20, 14, 10, 0.88) 0%,
+			rgba(20, 14, 10, 0.35) 36%,
+			rgba(20, 14, 10, 0.05) 70%
 		);
 	}
 
 	.panel-label {
 		position: absolute;
-		top: 0;
+		bottom: 0;
 		left: 0;
 		right: 0;
-		padding: 1.25rem 1.35rem;
+		padding: 1.5rem;
 		display: flex;
 		flex-direction: column;
 		gap: 0.35rem;
@@ -873,7 +843,7 @@
 	.panel-title {
 		font-family: var(--font-display);
 		font-size: var(--step-lead);
-		line-height: 1.12;
+		line-height: 1.1;
 		color: #ffffff;
 	}
 
@@ -883,24 +853,87 @@
 		opacity: 0.9;
 	}
 
-	.showcase-caption-row {
-		margin-top: 1.25rem;
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
+	/* SECTION 3: SELECTED WORK (Clean 2-column architectural index) */
+	.work-section {
+		padding-bottom: var(--section-gap);
 	}
 
-	.showcase-caption {
-		font-size: 0.98rem;
+	.work-head {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 1rem;
+		margin-bottom: 2rem;
+	}
+
+	.work-head .section-heading {
+		margin-bottom: 0;
+	}
+
+	.work-count {
+		font-size: var(--step-small);
 		color: var(--muted);
 	}
 
-	.text-link {
-		font-size: 0.95rem;
-		font-weight: 500;
+	.work-index {
+		list-style: none;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+
+	.work-row {
+		display: grid;
+		grid-template-columns: 1.1fr 1.25fr auto;
+		align-items: baseline;
+		gap: 1.5rem;
+		padding: 1.15rem 1rem;
+		margin-inline: -1rem;
+		background: transparent;
+		text-decoration: none;
 		color: var(--ink);
+		transition: background-color 200ms var(--ease-out-expo);
+	}
+
+	.work-row:hover {
+		background: var(--surface);
+	}
+
+	.work-row-main {
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+	}
+
+	.work-title {
+		font-family: var(--font-display);
+		font-size: var(--step-lead);
+		font-weight: 500;
+		line-height: 1.15;
+		color: var(--ink);
+	}
+
+	.work-client {
+		font-size: var(--step-small);
+		color: var(--muted);
+	}
+
+	.work-row-meta {
+		display: contents;
+	}
+
+	.work-impact {
+		font-size: var(--step-body);
+		color: var(--ink);
+	}
+
+	.work-year {
+		font-size: var(--step-small);
+		color: var(--muted);
+		white-space: nowrap;
+		text-align: right;
 	}
 
 	/* SECTION 4: WORKBENCH (Green flat field) */
@@ -950,13 +983,13 @@
 	}
 
 	.side-facts dd {
-		font-size: 0.98rem;
+		font-size: var(--step-body);
 		font-weight: 500;
 		color: var(--ink);
 	}
 
 	.wide-statement {
-		font-size: clamp(1.2rem, 1.75vw, 1.55rem);
+		font-size: var(--step-lead);
 		line-height: 1.42;
 		color: var(--ink);
 		max-width: 56ch;
@@ -991,7 +1024,7 @@
 		justify-content: space-between;
 		align-items: baseline;
 		gap: 1rem;
-		font-size: 0.94rem;
+		font-size: var(--step-body);
 		color: var(--ink);
 	}
 
@@ -1019,12 +1052,12 @@
 
 	.giant-word {
 		font-family: var(--font-display);
-		font-size: clamp(2.6rem, 7.6vw, 5.2rem);
-		line-height: 0.9;
-		letter-spacing: -0.025em;
+		font-size: var(--step-head);
+		line-height: 0.95;
+		letter-spacing: -0.02em;
 		text-align: center;
 		color: var(--ink);
-		margin-bottom: 1.5rem;
+		margin-bottom: 1.75rem;
 	}
 
 	.bar-stack {
@@ -1045,7 +1078,7 @@
 		justify-content: space-between;
 		padding: 1rem 1.25rem;
 		min-height: 56px;
-		font-size: 1rem;
+		font-size: var(--step-body);
 		font-weight: 500;
 		cursor: pointer;
 	}
@@ -1075,7 +1108,7 @@
 		justify-content: space-between;
 		align-items: baseline;
 		gap: 1.25rem;
-		font-size: 0.96rem;
+		font-size: var(--step-body);
 		color: var(--ink);
 	}
 
@@ -1098,8 +1131,12 @@
 	}
 
 	.writing-head h3 {
-		font-size: 1.5rem;
+		font-size: var(--step-lead);
 		color: var(--ink);
+	}
+
+	.writing-head a {
+		font-size: var(--step-small);
 	}
 
 	.writing-list {
@@ -1115,7 +1152,7 @@
 		justify-content: space-between;
 		align-items: baseline;
 		gap: 1rem;
-		padding: 0.95rem 1.15rem;
+		padding: 1rem 1.25rem;
 		background: var(--surface);
 		text-decoration: none;
 		transition: background-color 180ms ease;
@@ -1126,6 +1163,7 @@
 	}
 
 	.writing-title {
+		font-size: var(--step-body);
 		font-weight: 500;
 		color: var(--ink);
 	}
@@ -1169,9 +1207,9 @@
 		max-width: 100%;
 		overflow-wrap: anywhere;
 		font-family: var(--font-display);
-		font-size: clamp(1.45rem, 4.7vw, 4.5rem);
+		font-size: var(--step-head);
 		font-weight: 400;
-		line-height: 1.06;
+		line-height: 1.08;
 		letter-spacing: -0.02em;
 		color: var(--inverse-ink);
 		text-decoration: none;
@@ -1215,10 +1253,10 @@
 	.direct-group a {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.3rem;
+		gap: 0.35rem;
 		color: var(--inverse-ink);
 		text-decoration: none;
-		font-size: 1rem;
+		font-size: var(--step-body);
 	}
 
 	.direct-group a:hover {
@@ -1227,7 +1265,7 @@
 
 	.direct-group p {
 		color: var(--inverse-muted);
-		font-size: 0.92rem;
+		font-size: var(--step-small);
 	}
 
 	/* SECTION 8: FOOTER */
@@ -1255,7 +1293,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.45rem;
-		font-size: 0.95rem;
+		font-size: var(--step-small);
 	}
 
 	.col-head {
@@ -1294,6 +1332,7 @@
 	/* RESPONSIVE */
 	@media (max-width: 960px) {
 		.intro-grid,
+		.work-index,
 		.workbench-intro,
 		.about-row,
 		.record-columns,
@@ -1316,6 +1355,9 @@
 			flex-direction: column;
 			align-items: flex-start;
 		}
+		.outcome-row {
+			grid-template-columns: 88px 1fr;
+		}
 		.footer-cols {
 			grid-template-columns: 1fr;
 			gap: 1.5rem;
@@ -1330,14 +1372,20 @@
 		.panel-label {
 			padding: 1rem 1.25rem;
 		}
-		.panel-title {
-			font-size: 1.125rem;
-		}
 		.panel-3 {
 			grid-column: 1 / 2;
 		}
 		.panel-4 {
 			grid-column: 2 / 3;
+		}
+		.work-row {
+			grid-template-columns: 1fr;
+			gap: 0.45rem;
+			margin-inline: 0;
+			padding: 1rem 0;
+		}
+		.work-year {
+			text-align: left;
 		}
 		.email-break {
 			display: inline;

@@ -72,7 +72,7 @@
 				type="button"
 				role="tab"
 				aria-selected={activeTab === 'roi'}
-				class:active={activeTab === 'roi'}
+				class={activeTab === 'roi' ? 'active' : ''}
 				onclick={() => (activeTab = 'roi')}
 			>
 				<Calculator size={16} aria-hidden="true" />
@@ -82,14 +82,14 @@
 				type="button"
 				role="tab"
 				aria-selected={activeTab === 'rfp'}
-				class:active={activeTab === 'rfp'}
+				class={activeTab === 'rfp' ? 'active' : ''}
 				onclick={() => (activeTab = 'rfp')}
 			>
 				<Target size={16} aria-hidden="true" />
 				<span>Grounded RFP Scorer</span>
 			</button>
 		</div>
-		<span class="workbench-note">Live operational model · interactive</span>
+		<span class="workbench-note">Interactive operational model</span>
 	</div>
 
 	{#if activeTab === 'roi'}
@@ -188,8 +188,7 @@
 						{#each ['AfDB', 'IFAD', 'AGRA', 'ReliefWeb'] as const as p}
 							<button
 								type="button"
-								class="portal-btn"
-								class:selected={portal === p}
+								class={portal === p ? 'portal-btn selected' : 'portal-btn'}
 								onclick={() => (portal = p)}
 							>
 								{p}
@@ -324,12 +323,12 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.45rem;
-		padding: 0.55rem 0.95rem;
+		padding: 0.55rem 1rem;
 		min-height: 44px;
 		background: transparent;
 		border: none;
 		color: var(--muted);
-		font-size: 0.9rem;
+		font-size: var(--step-small);
 		font-weight: 500;
 		cursor: pointer;
 		transition: background-color 180ms ease, color 180ms ease;
@@ -372,7 +371,7 @@
 	}
 
 	.tool-intro {
-		font-size: 0.95rem;
+		font-size: var(--step-body);
 		color: var(--muted);
 		line-height: 1.5;
 	}
@@ -380,22 +379,50 @@
 	.field {
 		display: flex;
 		flex-direction: column;
-		gap: 0.45rem;
+		gap: 0.5rem;
 	}
 
 	.field-head {
 		display: flex;
 		justify-content: space-between;
 		align-items: baseline;
-		font-size: 0.9rem;
+		font-size: var(--step-small);
 		color: var(--ink);
 	}
 
 	.field input[type='range'] {
+		-webkit-appearance: none;
+		appearance: none;
 		width: 100%;
-		accent-color: var(--accent);
+		height: 4px;
+		background: var(--surface);
 		cursor: pointer;
-		height: 24px;
+		margin: 0.55rem 0;
+	}
+
+	.field input[type='range']::-webkit-slider-thumb {
+		-webkit-appearance: none;
+		appearance: none;
+		width: 18px;
+		height: 18px;
+		background: var(--ink);
+		border: 2px solid var(--ui-surface);
+		cursor: pointer;
+		transition: background-color 150ms ease, transform 150ms ease;
+	}
+
+	.field input[type='range']::-webkit-slider-thumb:hover {
+		background: var(--accent);
+		transform: scale(1.1);
+	}
+
+	.field input[type='range']::-moz-range-thumb {
+		width: 18px;
+		height: 18px;
+		border-radius: 0;
+		background: var(--ink);
+		border: 2px solid var(--ui-surface);
+		cursor: pointer;
 	}
 
 	.portal-group {
@@ -405,13 +432,14 @@
 	}
 
 	.portal-btn {
-		min-height: 40px;
+		min-height: 44px;
 		border: none;
 		background: var(--ui-ground);
 		color: var(--ink);
-		font-size: 0.85rem;
+		font-size: var(--step-small);
 		font-weight: 500;
 		cursor: pointer;
+		transition: background-color 150ms ease, color 150ms ease;
 	}
 
 	.portal-btn.selected {
@@ -427,23 +455,23 @@
 
 	.metric-cell {
 		background: var(--ui-surface);
-		padding: 1.15rem;
+		padding: 1.25rem;
 		display: flex;
 		flex-direction: column;
 		gap: 0.35rem;
 	}
 
 	.metric-label {
-		font-size: 0.82rem;
+		font-size: var(--step-small);
 		color: var(--muted);
 	}
 
 	.metric-value {
 		font-family: var(--font-display);
-		font-size: clamp(1.5rem, 2.2vw, 2rem);
+		font-size: var(--step-head);
 		font-weight: 500;
 		color: var(--ink);
-		line-height: 1.1;
+		line-height: 1;
 	}
 
 	.score-headline {
@@ -456,19 +484,19 @@
 
 	.big-score {
 		font-family: var(--font-display);
-		font-size: clamp(2.25rem, 3.5vw, 3rem);
+		font-size: var(--step-head);
 		line-height: 1;
 		color: var(--ink);
 	}
 
 	.big-score span {
-		font-size: 1.1rem;
+		font-size: var(--step-lead);
 		color: var(--muted);
 	}
 
 	.verdict {
-		padding: 0.35rem 0.75rem;
-		font-size: 0.85rem;
+		padding: 0.4rem 0.85rem;
+		font-size: var(--step-small);
 		font-weight: 500;
 		background: var(--accent-tint-100);
 		color: var(--ink);
@@ -482,20 +510,20 @@
 	.score-table {
 		width: 100%;
 		border-collapse: collapse;
-		font-size: 0.9rem;
+		font-size: var(--step-small);
 	}
 
 	.score-table th,
 	.score-table td {
 		text-align: left;
-		padding: 0.55rem 0.25rem;
+		padding: 0.6rem 0.25rem;
 		border-bottom: 1px solid var(--ui-border); /* taste-skill-ignore: real data table */
 	}
 
 	.score-table th {
 		color: var(--muted);
 		font-weight: 500;
-		font-size: 0.82rem;
+		font-size: var(--step-small);
 	}
 
 	.score-table .num {
@@ -511,7 +539,7 @@
 	}
 
 	.output-caption {
-		font-size: 0.85rem;
+		font-size: var(--step-small);
 		color: var(--muted);
 		max-width: 34ch;
 	}

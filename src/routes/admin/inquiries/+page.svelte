@@ -28,7 +28,7 @@
 	</div>
 	<div class="tabs" role="tablist">
 		{#each ['all', 'new', 'read', 'replied', 'archived'] as const as tab}
-			<button type="button" class:active={filter === tab} onclick={() => (filter = tab)}>
+			<button type="button" class={filter === tab ? 'active' : ''} onclick={() => (filter = tab)}>
 				{tab}
 			</button>
 		{/each}

@@ -75,7 +75,7 @@
 				<td>{p.clientOrOrg}</td>
 				<td class="tabular">{p.year}</td>
 				<td>
-					<span class="badge" class:draft={p.published === 0}>
+					<span class={p.published === 0 ? 'badge draft' : 'badge'}>
 						{p.published === 1 ? 'Published' : 'Hidden'}
 					</span>
 				</td>
