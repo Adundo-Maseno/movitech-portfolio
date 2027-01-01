@@ -23,6 +23,9 @@
 	];
 
 	let featuredProjects = $derived(data.projects.filter((p) => p.featured === 1).slice(0, 4));
+	let leadProject = $derived(featuredProjects[0]);
+	let secondaryProjects = $derived(featuredProjects.slice(1, 4));
+
 	let filteredProjects = $derived(
 		activeCategory === 'all'
 			? data.projects
@@ -34,6 +37,12 @@
 	}
 	function webpPath(jpg: string | null): string {
 		return (jpg || '/images/showcase-data-grid.jpg').replace(/\.jpg$/, '.webp');
+	}
+
+	function jumpToCategory(cat: string) {
+		activeCategory = cat;
+		const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		document.getElementById('work')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
 	}
 
 	onMount(() => {
@@ -69,19 +78,19 @@
 	const measuredOutcomes = [
 		{
 			figure: '65%',
-			label: 'Faster data cleaning across 800+ Homa Bay County schools via Python UIC validation.'
+			label: 'Faster data cleaning across 800+ Homa Bay County schools'
 		},
 		{
 			figure: '33',
-			label: 'Live African and global donor feeds scored automatically in RFP Hunter v6.'
+			label: 'African & global donor feeds scored live in RFP Hunter v6'
 		},
 		{
 			figure: '500+',
-			label: 'Users supported and 200+ secured Windows workstations deployed across nine sub-counties.'
+			label: 'Users supported & 200+ endpoints hardened across 9 sub-counties'
 		},
 		{
 			figure: '8',
-			label: 'Kenyan business verticals running offline-first inside MovitechPOS across desktop and Android.'
+			label: 'Kenyan retail verticals running offline-first in MovitechPOS'
 		}
 	];
 
@@ -158,7 +167,7 @@
 	<title>Moses Adundo | MoviTech (getmovitech.com)</title>
 	<meta
 		name="description"
-		content="Moses Adundo (MoviTech, getmovitech.com): IT, Data & Systems Officer in Nairobi building BI dashboards, automated RFP & data pipelines, POS/ERP software, and resilient infrastructure."
+		content="Moses Adundo (MoviTech, getmovitech.com): IT, Data & Systems Officer in Nairobi building BI dashboards, automated RFP & data pipelines, offline-first POS/ERP software, and resilient infrastructure."
 	/>
 	<link
 		rel="preload"
@@ -170,122 +179,123 @@
 	<meta property="og:title" content="Moses Adundo | MoviTech (getmovitech.com)" />
 	<meta
 		property="og:description"
-		content="IT, Data & Systems Officer in Nairobi building BI dashboards, automated pipelines, and resilient infrastructure."
+		content="IT, Data & Systems Officer in Nairobi building BI dashboards, automated pipelines, offline-first POS, and resilient infrastructure."
 	/>
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content="https://getmovitech.com" />
 </svelte:head>
 
-<!-- HERO -->
-<header class="hero">
-	<div class="hero-media" aria-hidden="true">
-		<picture>
-			<source srcset="/images/hero-nairobi-architecture.avif" type="image/avif" />
-			<source srcset="/images/hero-nairobi-architecture.webp" type="image/webp" />
-			<img
-				src="/images/hero-nairobi-architecture.jpg"
-				alt=""
-				width="1344"
-				height="756"
-				class="hero-img"
-				fetchpriority="high"
-				decoding="sync"
-			/>
-		</picture>
-		<div class="hero-scrim"></div>
-	</div>
-
-	<nav class="hero-nav frame" aria-label="Primary navigation">
+<!-- TOP NAVIGATION (Pure White Canvas) -->
+<header class="site-header">
+	<nav class="top-nav frame" aria-label="Primary navigation">
 		<a href="/" class="brand-mark">MoviTech</a>
 		<div class="nav-links">
 			<a href="#work">Work</a>
+			<a href="#capabilities">Capabilities</a>
 			<a href="#workbench">Workbench</a>
 			<a href="/writing">Writing</a>
 			<a href="#about">About</a>
-			<a href="#contact">Contact</a>
 		</div>
-		<button
-			bind:this={menuBtnEl}
-			type="button"
-			class="mobile-menu-btn"
-			aria-expanded={mobileMenuOpen}
-			aria-controls="mobile-nav-drawer"
-			onclick={() => (mobileMenuOpen = !mobileMenuOpen)}
-		>
-			{#if mobileMenuOpen}
-				<X size={18} aria-hidden="true" />
-				<span>Close</span>
-			{:else}
-				<Menu size={18} aria-hidden="true" />
-				<span>Menu</span>
-			{/if}
-		</button>
+		<div class="nav-right">
+			<a href="#contact" class="btn-primary nav-cta">
+				<span class="roll-wrap">
+					<span>Get in touch</span>
+					<span aria-hidden="true">Get in touch</span>
+				</span>
+			</a>
+			<button
+				bind:this={menuBtnEl}
+				type="button"
+				class="mobile-menu-btn"
+				aria-expanded={mobileMenuOpen}
+				aria-controls="mobile-nav-drawer"
+				onclick={() => (mobileMenuOpen = !mobileMenuOpen)}
+			>
+				{#if mobileMenuOpen}
+					<X size={18} aria-hidden="true" />
+					<span>Close</span>
+				{:else}
+					<Menu size={18} aria-hidden="true" />
+					<span>Menu</span>
+				{/if}
+			</button>
+		</div>
 	</nav>
 
 	{#if mobileMenuOpen}
 		<nav id="mobile-nav-drawer" class="mobile-drawer" aria-label="Mobile navigation">
 			<a href="#work" onclick={() => (mobileMenuOpen = false)}>Work</a>
+			<a href="#capabilities" onclick={() => (mobileMenuOpen = false)}>Capabilities</a>
 			<a href="#workbench" onclick={() => (mobileMenuOpen = false)}>Workbench</a>
 			<a href="/writing" onclick={() => (mobileMenuOpen = false)}>Writing</a>
 			<a href="#about" onclick={() => (mobileMenuOpen = false)}>About</a>
 			<a href="#contact" onclick={() => (mobileMenuOpen = false)}>Contact</a>
 		</nav>
 	{/if}
-
-	<div class="hero-bottom frame">
-		<div class="hero-title-group">
-			<p class="hero-role mono">IT, Data & Systems Officer / Nairobi, Kenya</p>
-			<h1 class="hero-title">Moses Adundo</h1>
-			<p class="hero-support">
-				Building executive BI dashboards, offline-first POS & ERP platforms, automated Python data pipelines, and resilient enterprise infrastructure.
-			</p>
-		</div>
-		<div class="hero-actions">
-			<a href="#contact" class="btn-inverse">Start a project</a>
-			<a href="#work" class="hero-secondary">Explore 12 systems</a>
-		</div>
-	</div>
 </header>
 
 <main id="main-content">
-	<!-- SECTION 1: INTRO & MEASURED OUTCOMES -->
-	<section class="intro-section frame" aria-labelledby="intro-heading">
-		<div class="intro-grid">
-			<div class="intro-col" data-reveal>
-				<h2 id="intro-heading" class="section-heading">Built for operational reliability</h2>
-				<p class="intro-lead">
-					Software and data only earn their keep when the team relying on them can trust every figure under pressure.
-				</p>
-				<p>
-					At Agri-Experience Ltd, I administer Microsoft 365 and Google Workspace, build Python and SvelteKit workflows, and run RFP Hunter v6 across 33 African and global donor feeds.
-				</p>
-				<p>
-					Previously at the Ministry of Education in Homa Bay County, I built Power BI and Tableau dashboards for nine sub-counties, supported 500+ users, and cut school data-cleaning time by 65%. {data.settings.availability_status || 'Open for IT, Data & Systems roles and MoviTech consulting'}.
-				</p>
-			</div>
-
-			<dl class="outcomes-ledger" aria-label="Measured operational outcomes">
-				{#each measuredOutcomes as item, i}
-					<div class="outcome-row" data-reveal data-delay={60 + i * 50}>
-						<dt class="outcome-figure mono">{item.figure}</dt>
-						<dd class="outcome-label">{item.label}</dd>
-					</div>
-				{/each}
-			</dl>
+	<!-- SECTION 1: PURE LIGHT-CANVAS TWO-TONE HERO MANIFESTO -->
+	<section class="hero-manifesto frame" aria-labelledby="hero-heading">
+		<p class="hero-kicker mono">Moses Adundo / Nairobi, Kenya</p>
+		<h1 id="hero-heading" class="manifesto-title">
+			<span class="line-ink">Engineering systems</span>
+			<span class="line-accent">that hold under pressure.</span>
+		</h1>
+		<p class="manifesto-lead">
+			IT, Data & Systems Officer building
+			<button type="button" class="discipline-hl" onclick={() => jumpToCategory('data-bi')}>BI dashboards</button>,
+			<button type="button" class="discipline-hl" onclick={() => jumpToCategory('ai-automation')}>automated AI pipelines</button>,
+			<button type="button" class="discipline-hl" onclick={() => jumpToCategory('web-apps')}>offline-first POS & web apps</button>, and
+			<button type="button" class="discipline-hl" onclick={() => jumpToCategory('systems-security')}>resilient enterprise infrastructure</button>
+			for teams across East Africa.
+		</p>
+		<div class="hero-actions">
+			<a href="#contact" class="btn-primary">
+				<span class="roll-wrap">
+					<span>Start a project</span>
+					<span aria-hidden="true">Start a project</span>
+				</span>
+				<ArrowUpRight size={16} aria-hidden="true" />
+			</a>
+			<a href="#workbench" class="hero-link">Try the ROI & RFP workbench</a>
 		</div>
 	</section>
 
-	<!-- SECTION 2: FEATURED SYSTEMS (2x2 balanced architectural grid) -->
-	<section class="showcase-section frame" aria-labelledby="showcase-heading">
-		<div class="section-head-row" data-reveal>
-			<h2 id="showcase-heading" class="section-heading">Featured systems</h2>
-			<a href="/workbench" class="text-link">Open systems workbench</a>
-		</div>
+	<!-- SECTION 2: ASYMMETRIC 2/3 + 1/3 FEATURED WORK BENTO (Sharp 0px corners, tight 14px gutters) -->
+	<section class="bento-section frame" aria-labelledby="featured-heading">
+		<h2 id="featured-heading" class="sr-only">Featured systems</h2>
 
-		<div class="featured-grid">
-			{#each featuredProjects as proj, i}
-				<a href="/work/{proj.slug}" class="featured-card" data-reveal data-delay={i * 60}>
-					<div class="featured-media">
+		<div class="bento-grid">
+			{#if leadProject}
+				<a href="/work/{leadProject.slug}" class="bento-tile bento-lead">
+					<picture>
+						<source srcset={avifPath(leadProject.imageUrl)} type="image/avif" />
+						<source srcset={webpPath(leadProject.imageUrl)} type="image/webp" />
+						<img
+							src={leadProject.imageUrl || '/images/hero-nairobi-architecture.jpg'}
+							alt=""
+							width="1344"
+							height="756"
+							fetchpriority="high"
+							decoding="sync"
+						/>
+					</picture>
+					<div class="bento-scrim"></div>
+					<div class="bento-top">
+						<span class="bento-badge mono">Flagship · {leadProject.year}</span>
+						<span class="bento-arrow" aria-hidden="true"><ArrowUpRight size={20} /></span>
+					</div>
+					<div class="bento-bottom">
+						<h3>{leadProject.title}</h3>
+						<p>{leadProject.impactMetric}</p>
+					</div>
+				</a>
+			{/if}
+
+			<div class="bento-side">
+				{#each secondaryProjects as proj}
+					<a href="/work/{proj.slug}" class="bento-tile bento-sub">
 						<picture>
 							<source srcset={avifPath(proj.imageUrl)} type="image/avif" />
 							<source srcset={webpPath(proj.imageUrl)} type="image/webp" />
@@ -298,32 +308,27 @@
 								decoding="async"
 							/>
 						</picture>
-						<div class="featured-scrim"></div>
-						<span class="featured-year mono">{proj.year}</span>
-					</div>
-					<div class="featured-body">
-						<div class="featured-title-row">
+						<div class="bento-scrim"></div>
+						<div class="bento-top">
+							<span class="bento-badge mono">{proj.year}</span>
+							<span class="bento-arrow" aria-hidden="true"><ArrowUpRight size={18} /></span>
+						</div>
+						<div class="bento-bottom">
 							<h3>{proj.title}</h3>
-							<ArrowUpRight size={18} class="card-arrow" aria-hidden="true" />
+							<p>{proj.impactMetric}</p>
 						</div>
-						<p class="featured-impact">{proj.impactMetric}</p>
-						<div class="stack-row">
-							{#each proj.stack.slice(0, 4) as tech}
-								<span class="stack-tag mono">{tech}</span>
-							{/each}
-						</div>
-					</div>
-				</a>
-			{/each}
+					</a>
+				{/each}
+			</div>
 		</div>
 	</section>
 
-	<!-- SECTION 3: SELECTED WORK (Filterable architectural index) -->
+	<!-- SECTION 3: FILTERABLE SELECTED WORK INDEX (Pure White) -->
 	<section id="work" class="work-section frame" aria-labelledby="work-heading">
 		<div class="work-head" data-reveal>
 			<div>
 				<h2 id="work-heading" class="section-heading">Selected work</h2>
-				<p class="work-count mono">{filteredProjects.length} of {data.projects.length} systems (2021–2026)</p>
+				<p class="work-count mono">{filteredProjects.length} of {data.projects.length} production systems (2021–2026)</p>
 			</div>
 
 			<div class="filter-bar" role="group" aria-label="Filter projects by category">
@@ -362,121 +367,124 @@
 		</ul>
 	</section>
 
-	<!-- SECTION 4: LIVE INTERACTIVE WORKBENCH -->
-	<section id="workbench" class="workbench-section" aria-labelledby="workbench-heading">
-		<div class="frame">
-			<div class="workbench-intro" data-reveal>
-				<h2 id="workbench-heading" class="section-heading on-green">Systems workbench</h2>
-				<p class="workbench-copy">
-					Test two operational models calibrated on real deployments: estimate hours recovered from automated spreadsheet reconciliation, or score a donor RFP against eligibility criteria.
+	<!-- SECTION 4: DEEP OBSIDIAN CAPABILITIES BAND (TWK Signature Dark Hairline Accordion) -->
+	<section id="capabilities" class="dark-cap-section" aria-labelledby="cap-heading">
+		<div class="frame dark-cap-grid">
+			<div class="dark-cap-intro" data-reveal>
+				<h2 id="cap-heading" class="section-heading on-dark">What I engineer and run</h2>
+				<p class="dark-cap-copy">
+					From daily Microsoft 365, Active Directory, and Yeastar PBX administration to full-stack SvelteKit, Drizzle D1, and Python data platforms—built end to end without hand-offs.
+				</p>
+				<p class="dark-availability mono">
+					{data.settings.availability_status || 'Open for IT, Data & Systems roles and MoviTech consulting'}
 				</p>
 			</div>
 
-			<div data-reveal data-delay="70">
+			<div class="dark-accordion">
+				{#each capabilities as cap, i}
+					<div class="dark-acc-row">
+						<button
+							type="button"
+							class={openCapability === i ? 'dark-acc-btn open' : 'dark-acc-btn'}
+							aria-expanded={openCapability === i}
+							onclick={() => (openCapability = openCapability === i ? -1 : i)}
+						>
+							<span>{cap.title}</span>
+							<span class="acc-icon" aria-hidden="true">
+								{#if openCapability === i}
+									<Minus size={20} strokeWidth={1.5} />
+								{:else}
+									<Plus size={20} strokeWidth={1.5} />
+								{/if}
+							</span>
+						</button>
+						{#if openCapability === i}
+							<ul class="dark-acc-items">
+								{#each cap.items as item}
+									<li>
+										<span>{item.name}</span>
+										<span class="dark-acc-detail mono">{item.detail}</span>
+									</li>
+								{/each}
+							</ul>
+						{/if}
+					</div>
+				{/each}
+			</div>
+		</div>
+	</section>
+
+	<!-- SECTION 5: SOFT EMERALD-TINT STATS & INTERACTIVE WORKBENCH -->
+	<section id="workbench" class="tint-section" aria-labelledby="workbench-heading">
+		<div class="frame">
+			<dl class="stats-bar" aria-label="Measured operational outcomes" data-reveal>
+				{#each measuredOutcomes as item}
+					<div class="stat-cell">
+						<dt class="stat-figure">{item.figure}</dt>
+						<dd class="stat-label">{item.label}</dd>
+					</div>
+				{/each}
+			</dl>
+
+			<div class="workbench-intro" data-reveal>
+				<h2 id="workbench-heading" class="section-heading">Systems workbench</h2>
+				<p class="workbench-copy">
+					Test two live operational models calibrated on real deployments: estimate hours recovered from automated spreadsheet reconciliation, or score a donor RFP against eligibility criteria.
+				</p>
+			</div>
+
+			<div data-reveal data-delay="60">
 				<Workbench onAttachEstimate={handleAttachEstimate} />
 			</div>
 		</div>
 	</section>
 
-	<!-- SECTION 5: PRACTICE AND RECORD -->
+	<!-- SECTION 6: BACKGROUND, EXPERIENCE & TECHNICAL WRITING (Pure White) -->
 	<section id="about" class="about-section frame" aria-labelledby="about-heading">
-		<h2 id="about-heading" class="section-heading" data-reveal>Background and experience</h2>
-
-		<div class="about-row" data-reveal data-delay="50">
-			<dl class="side-facts">
-				<div>
-					<dt>Based in</dt>
-					<dd>{data.settings.location || 'Nairobi, Kenya'}</dd>
-				</div>
-				<div>
-					<dt>Experience</dt>
-					<dd>5+ years (Public & Private)</dd>
-				</div>
-				<div>
-					<dt>Education</dt>
-					<dd>BSc Computer Science, Maseno University (2015–2021)</dd>
-				</div>
-				<div>
-					<dt>Certification</dt>
-					<dd>Yeastar P-Series (PBX/PABX) Certified Technician</dd>
-				</div>
-			</dl>
-
-			<div class="about-right">
-				<p class="wide-statement">
-					I bridge day-to-day IT reliability and executive data clarity. Whether hardening 200 Windows workstations, wiring IP CCTV and Yeastar PBX networks, or shipping SvelteKit, Drizzle, and Python platforms, the measure is downtime avoided and hours returned to teams.
+		<div class="about-grid">
+			<div data-reveal>
+				<h2 id="about-heading" class="section-heading">Background and record</h2>
+				<p class="about-statement">
+					Five years across Kenyan public-sector institutions and private agribusiness. Whether hardening 200 Windows workstations, wiring IP CCTV and Yeastar PBX networks, or shipping SvelteKit, Drizzle, and Python platforms, the measure is downtime avoided and hours returned to teams.
 				</p>
 
-				<div class="record-columns">
+				<dl class="facts-inline">
 					<div>
-						<h3 class="record-subhead">Experience</h3>
-						<ul class="record-list">
-							{#each experienceRecord as item}
-								<li>
-									<div>
-										<strong>{item.org}</strong>
-										<span class="record-sub">{item.role}</span>
-									</div>
-									<span class="record-year mono">{item.period}</span>
-								</li>
-							{/each}
-						</ul>
+						<dt>Education</dt>
+						<dd>BSc Computer Science, Maseno University (2015–2021)</dd>
 					</div>
-
 					<div>
-						<h3 class="record-subhead">Additional credentials</h3>
-						<ul class="record-list">
-							{#each credentialsRecord as item}
-								<li>
-									<strong>{item.name}</strong>
-									<span class="record-year mono">{item.period}</span>
-								</li>
-							{/each}
-						</ul>
+						<dt>Certification</dt>
+						<dd>Yeastar P-Series (PBX/PABX) Certified Technician</dd>
 					</div>
-				</div>
-			</div>
-		</div>
-	</section>
+				</dl>
 
-	<!-- SECTION 6: CAPABILITIES & RECENT WRITING (Aligned to full grid) -->
-	<section id="capabilities" class="list-section frame" aria-labelledby="list-heading">
-		<div class="cap-grid">
-			<div>
-				<h2 id="list-heading" class="section-heading" data-reveal>Capabilities</h2>
-				<div class="bar-stack">
-					{#each capabilities as cap, i}
-						<div class="cap-bar" data-reveal data-delay={i * 40}>
-							<button
-								type="button"
-								class="cap-summary"
-								aria-expanded={openCapability === i}
-								onclick={() => (openCapability = openCapability === i ? -1 : i)}
-							>
-								<span>{cap.title}</span>
-								{#if openCapability === i}
-									<Minus size={18} aria-hidden="true" />
-								{:else}
-									<Plus size={18} aria-hidden="true" />
-								{/if}
-							</button>
-							{#if openCapability === i}
-								<ul class="cap-items">
-									{#each cap.items as item}
-										<li>
-											<span>{item.name}</span>
-											<span class="cap-detail mono">{item.detail}</span>
-										</li>
-									{/each}
-								</ul>
-							{/if}
-						</div>
+				<h3 class="record-subhead">Experience</h3>
+				<ul class="record-list">
+					{#each experienceRecord as item}
+						<li>
+							<div>
+								<strong>{item.org}</strong>
+								<span class="record-sub">{item.role}</span>
+							</div>
+							<span class="record-year mono">{item.period}</span>
+						</li>
 					{/each}
-				</div>
+				</ul>
+
+				<h3 class="record-subhead mt-sub">Additional credentials</h3>
+				<ul class="record-list">
+					{#each credentialsRecord as item}
+						<li>
+							<strong>{item.name}</strong>
+							<span class="record-year mono">{item.period}</span>
+						</li>
+					{/each}
+				</ul>
 			</div>
 
 			{#if data.articles.length > 0}
-				<div class="writing-col" data-reveal data-delay="90">
+				<div class="writing-col" data-reveal data-delay="70">
 					<div class="writing-head">
 						<h2>Technical writing</h2>
 						<a href="/writing" class="text-link">All articles</a>
@@ -496,46 +504,30 @@
 		</div>
 	</section>
 
-	<!-- SECTION 7: CONTACT (Obsidian console) -->
+	<!-- SECTION 7: CONTACT (Midnight Graphite) -->
 	<section id="contact" class="contact-section" aria-labelledby="contact-heading">
 		<div class="frame contact-inner">
 			<div class="contact-top" data-reveal>
-				<h2 id="contact-heading" class="section-heading on-inverse">Contact</h2>
+				<h2 id="contact-heading" class="section-heading on-dark">Start a project</h2>
 				<p class="contact-prompt">
 					Write about IT & Data leadership roles, BI dashboards, Python automation, or MoviTech consulting.
 				</p>
 			</div>
 
-			<div class="contact-email-wrap" data-reveal data-delay="50">
-				<a href="mailto:moses.ochieng.adundo@gmail.com" class="display-email">
-					moses.ochieng.adundo<br class="email-break" />@gmail.com
-				</a>
-			</div>
-
-			<div class="contact-grid" data-reveal data-delay="90">
+			<div class="contact-grid" data-reveal data-delay="60">
 				<ContactForm {prefilledMessage} {prefillVersion} {calculatorContext} />
 
 				<div class="contact-direct">
 					<div class="direct-group">
+						<h3>Email</h3>
+						<a href="mailto:moses.ochieng.adundo@gmail.com" class="direct-email">
+							moses.ochieng.adundo@gmail.com
+						</a>
+					</div>
+					<div class="direct-group">
 						<h3>Direct line</h3>
 						<a href="tel:+254708877719" class="mono">+254 708 877 719</a>
 						<p>Nairobi, Kenya (East Africa Time)</p>
-					</div>
-
-					<div class="direct-group">
-						<h3>Online profiles</h3>
-						<a href="https://github.com/Adundo-Maseno" target="_blank" rel="noreferrer">
-							GitHub <ArrowUpRight size={14} aria-hidden="true" />
-							<span class="sr-only"> (opens in new tab)</span>
-						</a>
-						<a href="https://linkedin.com/in/m-adundo" target="_blank" rel="noreferrer">
-							LinkedIn <ArrowUpRight size={14} aria-hidden="true" />
-							<span class="sr-only"> (opens in new tab)</span>
-						</a>
-						<a href="https://e-pos.getmovitech.com/" target="_blank" rel="noreferrer">
-							MovitechPOS <ArrowUpRight size={14} aria-hidden="true" />
-							<span class="sr-only"> (opens in new tab)</span>
-						</a>
 					</div>
 				</div>
 			</div>
@@ -543,28 +535,34 @@
 	</section>
 </main>
 
-<!-- SECTION 8: COMPACT ENGINEERED FOOTER -->
+<!-- SECTION 8: 50/50 ARCHITECTURAL EDITORIAL FOOTER (TWK Pattern) -->
 <footer class="site-footer">
-	<div class="frame footer-inner">
-		<div class="footer-cols">
-			<div>
-				<p class="col-head">MoviTech</p>
-				<p class="col-muted">Moses Adundo</p>
+	<div class="frame footer-split">
+		<div class="footer-statement">
+			<p>
+				<span class="footer-accent">MoviTech</span> is the independent systems, data, and software engineering practice of Moses Adundo in Nairobi.
+			</p>
+			<span class="footer-copy mono">© {currentYear} Moses Adundo · getmovitech.com</span>
+		</div>
+
+		<div class="footer-grid-2x2">
+			<div class="footer-cell">
+				<p class="col-head">Location</p>
 				<p class="col-muted">Nairobi, Kenya</p>
-				<p class="col-muted mono">getmovitech.com</p>
+				<p class="col-muted mono">UTC+3 (EAT)</p>
 			</div>
 
-			<nav aria-label="Footer navigation">
+			<nav class="footer-cell" aria-label="Footer navigation">
 				<p class="col-head">Navigation</p>
 				<ul class="footer-list">
 					<li><a href="#work">Selected work</a></li>
+					<li><a href="#capabilities">Capabilities</a></li>
 					<li><a href="#workbench">Systems workbench</a></li>
 					<li><a href="/writing">Technical writing</a></li>
-					<li><a href="#about">Background</a></li>
 				</ul>
 			</nav>
 
-			<nav aria-label="Live products">
+			<nav class="footer-cell" aria-label="Live products">
 				<p class="col-head">Live products</p>
 				<ul class="footer-list">
 					<li>
@@ -590,133 +588,115 @@
 				</ul>
 			</nav>
 
-			<div>
-				<p class="col-head">Direct</p>
+			<div class="footer-cell">
+				<p class="col-head">Profiles</p>
 				<ul class="footer-list">
-					<li><a href="mailto:moses.ochieng.adundo@gmail.com">moses.ochieng.adundo@gmail.com</a></li>
-					<li><a href="tel:+254708877719" class="mono">+254 708 877 719</a></li>
+					<li>
+						<a href="https://github.com/Adundo-Maseno" target="_blank" rel="noreferrer">
+							GitHub<span class="sr-only"> (opens in new tab)</span>
+						</a>
+					</li>
+					<li>
+						<a href="https://linkedin.com/in/m-adundo" target="_blank" rel="noreferrer">
+							LinkedIn<span class="sr-only"> (opens in new tab)</span>
+						</a>
+					</li>
+					<li><a href="mailto:moses.ochieng.adundo@gmail.com">Email directly</a></li>
 				</ul>
 			</div>
-		</div>
-
-		<div class="footer-legal">
-			<span>© {currentYear} Moses Adundo, MoviTech</span>
-			<span class="mono">Nairobi, KE (UTC+3)</span>
 		</div>
 	</div>
 </footer>
 
 <style>
-	/* High-contrast focus rings on dark & emerald sections (WCAG SC 1.4.11) */
-	.hero :focus-visible,
-	.mobile-drawer :focus-visible,
-	.workbench-section :focus-visible,
+	/* High-contrast focus rings on dark bands */
+	.dark-cap-section :focus-visible,
 	.contact-section :focus-visible,
-	.site-footer :focus-visible {
+	.site-footer :focus-visible,
+	.mobile-drawer :focus-visible {
 		outline-color: #ffffff;
 	}
 
-	/* HERO */
-	.hero {
-		position: relative;
-		width: 100%;
-		min-height: 92svh;
-		display: flex;
-		flex-direction: column;
-		justify-content: space-between;
-		color: #ffffff;
-		background-color: var(--inverse-bg);
-		overflow: hidden;
+	/* HEADER & NAV */
+	.site-header {
+		background: var(--bg);
+		border-bottom: 1px solid var(--border);
+		position: sticky;
+		top: 0;
+		z-index: 40;
 	}
 
-	.hero-media {
-		position: absolute;
-		inset: 0;
-		z-index: 0;
-	}
-
-	.hero-img {
-		position: absolute;
-		inset: 0;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		object-position: center 40%;
-		filter: saturate(0.72) contrast(1.04);
-	}
-
-	.hero-scrim {
-		position: absolute;
-		inset: 0;
-		background: linear-gradient(
-			to top,
-			rgba(14, 17, 16, 0.92) 0%,
-			rgba(14, 17, 16, 0.52) 48%,
-			rgba(14, 17, 16, 0.68) 100%
-		);
-	}
-
-	.hero-nav {
-		position: relative;
-		z-index: 2;
+	.top-nav {
+		height: 76px;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		padding-top: 1.5rem;
-		padding-bottom: 1rem;
+		gap: 1.5rem;
 	}
 
 	.brand-mark {
 		font-family: var(--font-display);
-		font-size: 1.25rem;
+		font-size: 1.3rem;
 		font-weight: 700;
+		letter-spacing: -0.03em;
 		text-decoration: none;
-		color: #ffffff;
-		letter-spacing: -0.02em;
+		color: var(--ink);
 	}
 
 	.nav-links {
 		display: flex;
 		align-items: center;
-		gap: 1.75rem;
+		gap: 2rem;
 		font-size: var(--step-small);
+		font-weight: 500;
 	}
 
 	.nav-links a {
-		color: #ffffff;
+		color: var(--muted);
 		text-decoration: none;
 		padding: 0.5rem 0;
-		transition: opacity 160ms ease;
+		transition: color 160ms ease;
 	}
 
 	@media (hover: hover) and (pointer: fine) {
 		.nav-links a:hover {
-			opacity: 0.72;
+			color: var(--ink);
 		}
+	}
+
+	.nav-right {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+	}
+
+	.nav-cta {
+		min-height: 40px;
+		padding: 0.55rem 1.15rem;
 	}
 
 	.mobile-menu-btn {
 		display: none;
 		align-items: center;
 		gap: 0.45rem;
-		background: rgba(14, 17, 16, 0.72);
-		border: 1px solid rgba(255, 255, 255, 0.35);
-		color: #ffffff;
+		background: var(--surface);
+		border: 1px solid var(--border);
+		color: var(--ink);
 		padding: 0.5rem 0.9rem;
 		min-height: 44px;
 		font-size: var(--step-small);
+		font-weight: 500;
 		cursor: pointer;
 	}
 
 	.mobile-drawer {
 		position: fixed;
-		top: 4.75rem;
+		top: 76px;
 		left: 0;
 		right: 0;
 		z-index: 50;
-		background: var(--inverse-bg);
-		border-top: 1px solid rgba(255, 255, 255, 0.14);
-		border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+		background: var(--dark-bg);
+		border-bottom: 1px solid var(--dark-border);
 		padding: 1.25rem var(--gutter);
 		display: flex;
 		flex-direction: column;
@@ -724,66 +704,213 @@
 	}
 
 	.mobile-drawer a {
-		color: var(--inverse-ink);
+		color: var(--dark-ink);
 		text-decoration: none;
 		font-size: var(--step-lead);
 		padding: 0.6rem 0;
 	}
 
-	.hero-bottom {
-		position: relative;
-		z-index: 2;
-		padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
-		display: flex;
-		flex-wrap: wrap;
-		align-items: flex-end;
-		justify-content: space-between;
-		gap: 2rem;
-	}
-
-	.hero-title-group {
+	/* SECTION 1: PURE LIGHT-CANVAS TWO-TONE HERO MANIFESTO */
+	.hero-manifesto {
+		padding-top: clamp(4.25rem, 9vw, 7.5rem);
+		padding-bottom: clamp(3rem, 5vw, 4.5rem);
 		display: flex;
 		flex-direction: column;
-		gap: 0.85rem;
-		max-width: 720px;
+		gap: 1.75rem;
 	}
 
-	.hero-role {
+	.hero-kicker {
 		font-size: var(--step-small);
-		color: #c7d6cc;
+		color: var(--muted);
 	}
 
-	.hero-title {
+	.manifesto-title {
 		font-family: var(--font-display);
 		font-weight: 700;
 		font-size: var(--step-display);
-		line-height: 1.02;
-		letter-spacing: -0.035em;
-		color: #ffffff;
+		line-height: 0.98;
+		letter-spacing: -0.04em;
+		max-width: 18ch;
+		display: flex;
+		flex-direction: column;
 	}
 
-	.hero-support {
-		max-width: 56ch;
-		font-size: var(--step-lead);
-		line-height: 1.45;
-		color: #e6ebe8;
+	.line-ink {
+		color: var(--ink);
+	}
+
+	.line-accent {
+		color: var(--accent);
+	}
+
+	.manifesto-lead {
+		font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+		line-height: 1.55;
+		color: var(--ink);
+		max-width: 58ch;
+		letter-spacing: -0.01em;
+	}
+
+	/* Signature TWK soft tinted baseline discipline highlight */
+	.discipline-hl {
+		display: inline;
+		background: none;
+		border: none;
+		padding: 0 0.12em;
+		margin: 0;
+		font: inherit;
+		font-weight: 500;
+		color: var(--ink);
+		cursor: pointer;
+		box-shadow: inset 0 -0.45em 0 var(--highlight);
+		transition: box-shadow 220ms var(--ease-out-expo), color 180ms ease;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.discipline-hl:hover {
+			box-shadow: inset 0 -1.25em 0 var(--highlight);
+			color: var(--accent);
+		}
 	}
 
 	.hero-actions {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 1.25rem;
+		gap: 1.5rem;
+		padding-top: 0.5rem;
 	}
 
-	.hero-secondary {
-		color: #ffffff;
-		font-size: var(--step-small);
+	.hero-link {
+		font-size: var(--step-body);
 		font-weight: 500;
-		padding: 0.7rem 0.25rem;
-		min-height: 44px;
+		color: var(--ink);
+		text-decoration: none;
+		box-shadow: inset 0 -0.35em 0 var(--highlight);
+		padding: 0.25rem 0.15rem;
+		transition: box-shadow 200ms var(--ease-out-expo);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.hero-link:hover {
+			box-shadow: inset 0 -1.2em 0 var(--highlight);
+		}
+	}
+
+	/* SECTION 2: ASYMMETRIC 2/3 + 1/3 FEATURED WORK BENTO (0px corners, 14px gutters) */
+	.bento-section {
+		padding-bottom: var(--section-gap);
+	}
+
+	.bento-grid {
+		display: grid;
+		grid-template-columns: 1.55fr 1fr;
+		gap: 14px;
+		align-items: stretch;
+	}
+
+	.bento-side {
+		display: grid;
+		grid-template-rows: repeat(3, 1fr);
+		gap: 14px;
+	}
+
+	.bento-tile {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		overflow: hidden;
+		border-radius: 0;
+		text-decoration: none;
+		color: #ffffff;
+		background: var(--dark-bg);
+	}
+
+	.bento-lead {
+		min-height: 560px;
+	}
+
+	.bento-sub {
+		min-height: 178px;
+	}
+
+	.bento-tile img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 600ms var(--ease-out-expo);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.bento-tile:hover img {
+			transform: scale(1.04);
+		}
+		.bento-tile:hover .bento-arrow {
+			transform: translate(3px, -3px);
+			background: var(--accent-bright);
+			color: #06150e;
+		}
+	}
+
+	.bento-scrim {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			to top,
+			rgba(11, 14, 13, 0.9) 0%,
+			rgba(11, 14, 13, 0.32) 52%,
+			rgba(11, 14, 13, 0.45) 100%
+		);
+	}
+
+	.bento-top,
+	.bento-bottom {
+		position: relative;
+		z-index: 2;
+		padding: 1.25rem 1.5rem;
+	}
+
+	.bento-top {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+
+	.bento-badge {
+		font-size: 0.78rem;
+		padding: 0.25rem 0.6rem;
+		background: rgba(11, 14, 13, 0.72);
+		color: #e6f2eb;
+	}
+
+	.bento-arrow {
 		display: inline-flex;
 		align-items: center;
+		justify-content: center;
+		width: 36px;
+		height: 36px;
+		background: rgba(255, 255, 255, 0.14);
+		color: #ffffff;
+		transition: transform 200ms var(--ease-out-expo), background-color 200ms ease, color 200ms ease;
+	}
+
+	.bento-bottom h3 {
+		font-size: clamp(1.35rem, 2vw, 1.85rem);
+		color: #ffffff;
+		margin-bottom: 0.35rem;
+	}
+
+	.bento-lead .bento-bottom h3 {
+		font-size: clamp(1.85rem, 3vw, 2.75rem);
+	}
+
+	.bento-bottom p {
+		font-size: var(--step-small);
+		color: #e1e8e4;
+		max-width: 48ch;
 	}
 
 	/* SHARED SECTION HEADINGS */
@@ -793,25 +920,8 @@
 		margin-bottom: 1.25rem;
 	}
 
-	.section-heading.on-green {
-		color: var(--field-1-ink);
-	}
-
-	.section-heading.on-inverse {
-		color: var(--inverse-ink);
-	}
-
-	.section-head-row {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		align-items: baseline;
-		gap: 1rem;
-		margin-bottom: 2rem;
-	}
-
-	.section-head-row .section-heading {
-		margin-bottom: 0;
+	.section-heading.on-dark {
+		color: var(--dark-ink);
 	}
 
 	.text-link {
@@ -820,172 +930,7 @@
 		color: var(--accent);
 	}
 
-	/* SECTION 1: INTRO & MEASURED OUTCOMES */
-	.intro-section {
-		padding-top: var(--section-gap);
-		padding-bottom: var(--section-gap);
-	}
-
-	.intro-grid {
-		display: grid;
-		grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-		gap: clamp(2.5rem, 6vw, 5rem);
-		align-items: start;
-	}
-
-	.intro-col {
-		max-width: 58ch;
-		display: flex;
-		flex-direction: column;
-		gap: 1.1rem;
-		font-size: var(--step-body);
-		color: var(--ink);
-	}
-
-	.intro-lead {
-		font-weight: 500;
-		font-size: var(--step-lead);
-		line-height: 1.4;
-		color: var(--ink);
-	}
-
-	.outcomes-ledger {
-		display: flex;
-		flex-direction: column;
-	}
-
-	.outcome-row {
-		display: grid;
-		grid-template-columns: 96px 1fr;
-		gap: 1.25rem;
-		align-items: baseline;
-		padding: 1.15rem 0;
-		border-top: 1px solid var(--border);
-	}
-
-	.outcome-figure {
-		font-size: 1.65rem;
-		font-weight: 600;
-		line-height: 1.1;
-		color: var(--accent);
-	}
-
-	.outcome-label {
-		font-size: var(--step-body);
-		color: var(--ink);
-		line-height: 1.48;
-	}
-
-	/* SECTION 2: FEATURED SYSTEMS (2x2 balanced architectural grid) */
-	.showcase-section {
-		padding-bottom: var(--section-gap);
-	}
-
-	.featured-grid {
-		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		gap: 1.5rem;
-	}
-
-	.featured-card {
-		display: flex;
-		flex-direction: column;
-		background: var(--ui-surface);
-		border: 1px solid var(--border);
-		text-decoration: none;
-		color: var(--ink);
-		transition:
-			border-color 180ms ease,
-			transform 200ms var(--ease-out-expo);
-	}
-
-	@media (hover: hover) and (pointer: fine) {
-		.featured-card:hover {
-			border-color: var(--border-strong);
-			transform: translateY(-2px);
-		}
-		.featured-card:hover img {
-			transform: scale(1.03);
-		}
-	}
-
-	.featured-media {
-		position: relative;
-		aspect-ratio: 16 / 9;
-		overflow: hidden;
-		background: var(--inverse-bg);
-	}
-
-	.featured-media img {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		transition: transform 500ms var(--ease-out-expo);
-	}
-
-	.featured-scrim {
-		position: absolute;
-		inset: 0;
-		background: linear-gradient(to top, rgba(14, 17, 16, 0.55) 0%, rgba(14, 17, 16, 0.05) 55%);
-	}
-
-	.featured-year {
-		position: absolute;
-		top: 0.9rem;
-		right: 0.9rem;
-		background: rgba(14, 17, 16, 0.8);
-		color: #ffffff;
-		padding: 0.2rem 0.55rem;
-		font-size: 0.78rem;
-	}
-
-	.featured-body {
-		padding: 1.35rem 1.5rem 1.5rem;
-		display: flex;
-		flex-direction: column;
-		gap: 0.65rem;
-		flex: 1;
-	}
-
-	.featured-title-row {
-		display: flex;
-		justify-content: space-between;
-		align-items: baseline;
-		gap: 0.75rem;
-	}
-
-	.featured-title-row h3 {
-		font-size: var(--step-lead);
-		color: var(--ink);
-	}
-
-	:global(.card-arrow) {
-		color: var(--muted);
-		flex-shrink: 0;
-	}
-
-	.featured-impact {
-		font-size: var(--step-body);
-		color: var(--muted);
-		line-height: 1.45;
-	}
-
-	.stack-row {
-		margin-top: auto;
-		padding-top: 0.5rem;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.4rem;
-	}
-
-	.stack-tag {
-		font-size: 0.78rem;
-		padding: 0.2rem 0.55rem;
-		background: var(--surface);
-		color: var(--ink);
-	}
-
-	/* SECTION 3: SELECTED WORK */
+	/* SECTION 3: FILTERABLE SELECTED WORK INDEX */
 	.work-section {
 		padding-bottom: var(--section-gap);
 	}
@@ -1011,14 +956,14 @@
 	.filter-bar {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.35rem;
+		gap: 0.4rem;
 	}
 
 	.filter-btn {
 		min-height: 40px;
-		padding: 0.4rem 0.85rem;
+		padding: 0.4rem 0.95rem;
 		border: 1px solid var(--border);
-		background: var(--ui-surface);
+		background: var(--bg);
 		color: var(--muted);
 		font-size: var(--step-small);
 		font-weight: 500;
@@ -1028,7 +973,7 @@
 
 	.filter-btn.active {
 		background: var(--ink);
-		color: var(--ui-surface);
+		color: #ffffff;
 		border-color: var(--ink);
 	}
 
@@ -1112,12 +1057,138 @@
 		transition: transform 160ms ease, color 160ms ease;
 	}
 
-	/* SECTION 4: WORKBENCH */
-	.workbench-section {
-		background-color: var(--field-1);
-		color: var(--field-1-ink);
-		padding-top: clamp(4rem, 7vw, 6rem);
-		padding-bottom: clamp(4rem, 7vw, 6rem);
+	/* SECTION 4: DEEP OBSIDIAN CAPABILITIES BAND (TWK Hairline Accordion) */
+	.dark-cap-section {
+		background-color: var(--dark-bg);
+		color: var(--dark-ink);
+		padding-top: var(--section-gap);
+		padding-bottom: var(--section-gap);
+	}
+
+	.dark-cap-grid {
+		display: grid;
+		grid-template-columns: 0.9fr 1.25fr;
+		gap: clamp(2.5rem, 6vw, 5.5rem);
+		align-items: start;
+	}
+
+	.dark-cap-copy {
+		font-size: var(--step-lead);
+		line-height: 1.5;
+		color: var(--dark-muted);
+		margin-bottom: 1.75rem;
+	}
+
+	.dark-availability {
+		font-size: var(--step-small);
+		color: var(--accent-bright);
+		padding-top: 1rem;
+		border-top: 1px solid var(--dark-border);
+	}
+
+	.dark-accordion {
+		border-top: 1px solid var(--dark-border);
+	}
+
+	.dark-acc-row {
+		border-bottom: 1px solid var(--dark-border);
+	}
+
+	.dark-acc-btn {
+		width: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 1.35rem 0;
+		min-height: 60px;
+		background: transparent;
+		border: none;
+		font-family: var(--font-display);
+		font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+		font-weight: 500;
+		color: var(--dark-ink);
+		text-align: left;
+		cursor: pointer;
+		transition: color 180ms ease;
+	}
+
+	.acc-icon {
+		color: var(--dark-muted);
+		transition: color 180ms ease;
+		flex-shrink: 0;
+	}
+
+	.dark-acc-btn.open .acc-icon,
+	.dark-acc-btn:hover .acc-icon {
+		color: var(--accent-bright);
+	}
+
+	.dark-acc-btn:hover {
+		color: #ffffff;
+	}
+
+	.dark-acc-items {
+		list-style: none;
+		padding: 0 0 1.5rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.85rem;
+	}
+
+	.dark-acc-items li {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 1.25rem;
+		font-size: var(--step-body);
+		color: #e4ebe7;
+	}
+
+	.dark-acc-detail {
+		font-size: 0.82rem;
+		color: var(--accent-bright);
+		white-space: nowrap;
+	}
+
+	/* SECTION 5: SOFT EMERALD-TINT STATS & WORKBENCH */
+	.tint-section {
+		background-color: var(--tint-band);
+		color: var(--ink);
+		padding-top: var(--section-gap);
+		padding-bottom: var(--section-gap);
+	}
+
+	.stats-bar {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 1.5rem;
+		padding-bottom: clamp(3rem, 5vw, 4.5rem);
+		margin-bottom: clamp(3rem, 5vw, 4.5rem);
+		border-bottom: 1px solid var(--border);
+	}
+
+	.stat-cell {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+
+	.stat-figure {
+		font-family: var(--font-display);
+		font-size: clamp(2.25rem, 4vw, 3.5rem);
+		font-weight: 700;
+		letter-spacing: -0.04em;
+		line-height: 1;
+		color: var(--accent);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.stat-label {
+		font-size: var(--step-small);
+		color: var(--ink);
+		line-height: 1.45;
+		max-width: 28ch;
 	}
 
 	.workbench-intro {
@@ -1130,58 +1201,50 @@
 
 	.workbench-copy {
 		font-size: var(--step-body);
-		color: #e6f2eb;
+		color: var(--muted);
 		max-width: 58ch;
 	}
 
-	/* SECTION 5: ABOUT */
+	/* SECTION 6: BACKGROUND & TECHNICAL WRITING (Pure White) */
 	.about-section {
 		padding-top: var(--section-gap);
 		padding-bottom: var(--section-gap);
 	}
 
-	.about-row {
+	.about-grid {
 		display: grid;
-		grid-template-columns: 300px 1fr;
-		gap: clamp(2rem, 5vw, 4.5rem);
+		grid-template-columns: 1.25fr 0.85fr;
+		gap: clamp(2.5rem, 6vw, 5.5rem);
 		align-items: start;
 	}
 
-	.side-facts {
-		display: flex;
-		flex-direction: column;
-		gap: 1.1rem;
-		padding-top: 0.25rem;
+	.about-statement {
+		font-size: var(--step-lead);
+		line-height: 1.48;
+		color: var(--ink);
+		margin-bottom: 2rem;
 	}
 
-	.side-facts dt {
+	.facts-inline {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1.5rem;
+		padding: 1.25rem 0;
+		margin-bottom: 2rem;
+		border-top: 1px solid var(--border);
+		border-bottom: 1px solid var(--border);
+	}
+
+	.facts-inline dt {
 		font-size: var(--step-small);
 		color: var(--muted);
+		margin-bottom: 0.2rem;
 	}
 
-	.side-facts dd {
+	.facts-inline dd {
 		font-size: var(--step-body);
 		font-weight: 500;
 		color: var(--ink);
-	}
-
-	.about-right {
-		display: flex;
-		flex-direction: column;
-		gap: 2.5rem;
-	}
-
-	.wide-statement {
-		font-size: var(--step-lead);
-		line-height: 1.45;
-		color: var(--ink);
-		max-width: 60ch;
-	}
-
-	.record-columns {
-		display: grid;
-		grid-template-columns: 1.25fr 1fr;
-		gap: 2.5rem;
 	}
 
 	.record-subhead {
@@ -1192,6 +1255,10 @@
 		margin-bottom: 0.9rem;
 		padding-bottom: 0.5rem;
 		border-bottom: 1px solid var(--border);
+	}
+
+	.mt-sub {
+		margin-top: 2.25rem;
 	}
 
 	.record-list {
@@ -1223,76 +1290,6 @@
 		white-space: nowrap;
 	}
 
-	/* SECTION 6: CAPABILITIES & WRITING (Full grid aligned) */
-	.list-section {
-		padding-bottom: var(--section-gap);
-	}
-
-	.cap-grid {
-		display: grid;
-		grid-template-columns: 1.3fr 0.9fr;
-		gap: clamp(2.5rem, 5vw, 4.5rem);
-		align-items: start;
-	}
-
-	.bar-stack {
-		display: flex;
-		flex-direction: column;
-		border-top: 1px solid var(--border-strong);
-	}
-
-	.cap-bar {
-		border-bottom: 1px solid var(--border);
-	}
-
-	.cap-summary {
-		width: 100%;
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		padding: 1.1rem 0.25rem;
-		min-height: 54px;
-		background: transparent;
-		border: none;
-		font-family: var(--font-display);
-		font-size: 1.1rem;
-		font-weight: 600;
-		color: var(--ink);
-		text-align: left;
-		cursor: pointer;
-	}
-
-	.cap-items {
-		list-style: none;
-		padding: 0.25rem 0.25rem 1.25rem;
-		display: flex;
-		flex-direction: column;
-		gap: 0.75rem;
-	}
-
-	.cap-items li {
-		display: flex;
-		justify-content: space-between;
-		align-items: baseline;
-		gap: 1.25rem;
-		font-size: var(--step-body);
-		color: var(--ink);
-		padding-top: 0.55rem;
-		border-top: 1px solid var(--border);
-	}
-
-	.cap-items li:first-child {
-		border-top: none;
-		padding-top: 0;
-	}
-
-	.cap-detail {
-		font-size: 0.82rem;
-		color: var(--muted);
-		text-align: right;
-		white-space: nowrap;
-	}
-
 	.writing-head {
 		display: flex;
 		justify-content: space-between;
@@ -1315,7 +1312,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.35rem;
-		padding: 1.1rem 0.5rem;
+		padding: 1.15rem 0.5rem;
 		border-bottom: 1px solid var(--border);
 		text-decoration: none;
 		transition: background-color 160ms ease;
@@ -1329,7 +1326,7 @@
 
 	.writing-title {
 		font-family: var(--font-display);
-		font-size: 1.1rem;
+		font-size: 1.15rem;
 		font-weight: 600;
 		color: var(--ink);
 		line-height: 1.3;
@@ -1340,7 +1337,7 @@
 		color: var(--muted);
 	}
 
-	/* SECTION 7: CONTACT */
+	/* SECTION 7: CONTACT (Midnight Graphite) */
 	.contact-section {
 		background-color: var(--inverse-bg);
 		color: var(--inverse-ink);
@@ -1365,31 +1362,7 @@
 	.contact-prompt {
 		font-size: var(--step-lead);
 		color: var(--inverse-muted);
-		max-width: 46ch;
-	}
-
-	.display-email {
-		display: inline-block;
-		max-width: 100%;
-		overflow-wrap: anywhere;
-		font-family: var(--font-display);
-		font-size: clamp(1.5rem, 3.6vw, 3rem);
-		font-weight: 600;
-		line-height: 1.1;
-		letter-spacing: -0.025em;
-		color: var(--inverse-ink);
-		text-decoration: none;
-		transition: color 180ms ease;
-	}
-
-	@media (hover: hover) and (pointer: fine) {
-		.display-email:hover {
-			color: var(--accent-tint-200);
-		}
-	}
-
-	.email-break {
-		display: none;
+		max-width: 48ch;
 	}
 
 	.contact-grid {
@@ -1418,17 +1391,23 @@
 		font-weight: 500;
 	}
 
+	.direct-email {
+		font-family: var(--font-display);
+		font-size: 1.25rem;
+		font-weight: 600;
+		color: var(--inverse-ink);
+		text-decoration: none;
+		overflow-wrap: anywhere;
+	}
+
+	.direct-email:hover {
+		color: var(--accent-bright);
+	}
+
 	.direct-group a {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.35rem;
 		color: var(--inverse-ink);
 		text-decoration: none;
 		font-size: var(--step-body);
-	}
-
-	.direct-group a:hover {
-		text-decoration: underline;
 	}
 
 	.direct-group p {
@@ -1436,25 +1415,64 @@
 		font-size: var(--step-small);
 	}
 
-	/* SECTION 8: COMPACT ENGINEERED FOOTER */
+	/* SECTION 8: 50/50 ARCHITECTURAL EDITORIAL FOOTER */
 	.site-footer {
 		background-color: var(--inverse-bg);
 		color: var(--inverse-ink);
 		border-top: 1px solid rgba(255, 255, 255, 0.1);
-		padding-top: 3rem;
-		padding-bottom: 2.25rem;
+		padding-top: 3.5rem;
+		padding-bottom: 3rem;
 	}
 
-	.footer-inner {
+	.footer-split {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: clamp(2.5rem, 6vw, 5rem);
+		align-items: start;
+	}
+
+	.footer-statement {
 		display: flex;
 		flex-direction: column;
+		justify-content: space-between;
 		gap: 2.5rem;
 	}
 
-	.footer-cols {
+	.footer-statement p {
+		font-family: var(--font-display);
+		font-size: clamp(1.45rem, 2.4vw, 2.1rem);
+		font-weight: 600;
+		line-height: 1.25;
+		letter-spacing: -0.025em;
+		color: var(--inverse-ink);
+		max-width: 24ch;
+	}
+
+	.footer-accent {
+		color: var(--accent-bright);
+	}
+
+	.footer-copy {
+		font-size: 0.82rem;
+		color: var(--inverse-muted);
+	}
+
+	.footer-grid-2x2 {
 		display: grid;
-		grid-template-columns: repeat(4, 1fr);
+		grid-template-columns: repeat(2, 1fr);
 		gap: 2rem;
+	}
+
+	.footer-cell {
+		padding-top: 1rem;
+		border-top: 1px solid rgba(255, 255, 255, 0.14);
+	}
+
+	.col-head {
+		color: var(--accent-bright);
+		font-size: var(--step-small);
+		font-weight: 600;
+		margin-bottom: 0.65rem;
 	}
 
 	.footer-list {
@@ -1462,14 +1480,7 @@
 		padding: 0;
 		display: flex;
 		flex-direction: column;
-		gap: 0.5rem;
-	}
-
-	.col-head {
-		color: var(--inverse-ink);
-		font-size: var(--step-small);
-		font-weight: 600;
-		margin-bottom: 0.5rem;
+		gap: 0.45rem;
 	}
 
 	.col-muted,
@@ -1477,70 +1488,51 @@
 		color: var(--inverse-muted);
 		font-size: var(--step-small);
 		text-decoration: none;
-		overflow-wrap: anywhere;
 	}
 
 	.footer-list a:hover {
-		color: var(--inverse-ink);
+		color: #ffffff;
 		text-decoration: underline;
-	}
-
-	.footer-legal {
-		padding-top: 1.5rem;
-		border-top: 1px solid rgba(255, 255, 255, 0.08);
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		gap: 0.75rem;
-		font-size: var(--step-small);
-		color: var(--inverse-muted);
 	}
 
 	/* RESPONSIVE */
 	@media (max-width: 960px) {
-		.intro-grid,
-		.featured-grid,
+		.bento-grid,
+		.dark-cap-grid,
 		.workbench-intro,
-		.about-row,
-		.record-columns,
-		.cap-grid,
-		.contact-grid {
+		.about-grid,
+		.contact-grid,
+		.footer-split {
 			grid-template-columns: 1fr;
 		}
-		.footer-cols {
+		.bento-lead {
+			min-height: 400px;
+		}
+		.stats-bar {
 			grid-template-columns: repeat(2, 1fr);
 		}
 	}
 
 	@media (max-width: 760px) {
-		.nav-links {
+		.nav-links,
+		.nav-cta {
 			display: none;
 		}
 		.mobile-menu-btn {
 			display: inline-flex;
-		}
-		.outcome-row {
-			grid-template-columns: 80px 1fr;
 		}
 		.work-row {
 			grid-template-columns: 1fr;
 			gap: 0.45rem;
 			padding: 1rem 0;
 		}
-		.footer-cols {
-			grid-template-columns: 1fr;
-			gap: 1.5rem;
-		}
-		.email-break {
-			display: inline;
-		}
-		.cap-items li {
+		.dark-acc-items li {
 			flex-direction: column;
 			gap: 0.25rem;
 		}
-		.cap-detail {
-			text-align: left;
-			white-space: normal;
+		.facts-inline,
+		.footer-grid-2x2 {
+			grid-template-columns: 1fr;
 		}
 	}
 </style>

@@ -1,30 +1,38 @@
 /*
  * MoviTech / Moses Adundo (getmovitech.com)
- * Precision Systems Engineering Design System
+ * Precision Systems Engineering + Editorial Craft
  * Typography: Archivo (display) + IBM Plex Sans (body/UI) + IBM Plex Mono (telemetry/code)
- * Palette: Mineral Chalk (#f4f5f2), Carbon Graphite (#111412), Signal Emerald (#14532d)
+ * Color Cadence: Pure White (#ffffff) -> Deep Obsidian (#0c1210) -> Soft Mint Tint (#edf5f0) -> Midnight Ink (#0b0e0d)
  */
 
 :root {
-	/* Core Surface & Ink */
-	--bg: #f4f5f2;
-	--surface: #e9ece6;
-	--surface-strong: #dde2da;
+	/* Light Canvas */
+	--bg: #ffffff;
+	--surface: #f3f5f3;
+	--surface-strong: #e6ebe7;
+	--tint-band: #edf5f0;
+	--highlight: #d3eee0;
 	--border: rgba(17, 20, 18, 0.12);
 	--border-strong: rgba(17, 20, 18, 0.24);
 	--ink: #111412;
 	--muted: #4b534d;
 
-	/* Signal Accent (Kenyan Forest Emerald — 8.6:1 on --bg) */
+	/* Signal Emerald Accent */
 	--accent: #14532d;
 	--accent-hover: #0e3d21;
+	--accent-bright: #34d399;
 	--accent-ink: #ffffff;
-	--field-1: #14532d;
-	--field-1-ink: #ffffff;
 
-	/* Inverse Obsidian Console */
-	--inverse-bg: #0e1110;
-	--inverse-surface: #171c1a;
+	/* Dark Obsidian & Midnight Bands */
+	--dark-bg: #0c1210;
+	--dark-surface: #141c19;
+	--dark-border: rgba(255, 255, 255, 0.14);
+	--dark-ink: #f4f7f5;
+	--dark-muted: #9faaa3;
+
+	/* Inverse Contact & Footer */
+	--inverse-bg: #0b0e0d;
+	--inverse-surface: #151b18;
 	--inverse-border: #6f7c74;
 	--inverse-ink: #f4f5f2;
 	--inverse-muted: #a6b0a9;
@@ -33,7 +41,7 @@
 	--accent-tint-50: #edf6f0;
 	--accent-tint-100: #d9ece0;
 	--accent-tint-200: #b2d8c0;
-	--ui-ground: #f4f5f2;
+	--ui-ground: #f5f7f5;
 	--ui-surface: #ffffff;
 	--ui-border: #cfd5ce;
 	--danger: #9f2d20;
@@ -47,14 +55,14 @@
 	/* 5-step disciplined type scale */
 	--step-small: 0.875rem;
 	--step-body: 1.0625rem;
-	--step-lead: 1.3125rem;
-	--step-head: clamp(1.85rem, 3vw, 2.75rem);
-	--step-display: clamp(2.75rem, 7.2vw, 6.25rem);
+	--step-lead: 1.375rem;
+	--step-head: clamp(2rem, 3.4vw, 3rem);
+	--step-display: clamp(2.85rem, 6.2vw, 5.25rem);
 
 	/* Frame & rhythm */
-	--max-width: 1280px;
+	--max-width: 1320px;
 	--gutter: clamp(1.25rem, 3vw, 2.5rem);
-	--section-gap: clamp(4.5rem, 8vw, 7.5rem);
+	--section-gap: clamp(4.5rem, 8.5vw, 7.5rem);
 	--radius: 2px;
 	--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -144,8 +152,8 @@ h2,
 h3 {
 	font-family: var(--font-display);
 	font-weight: 600;
-	letter-spacing: -0.025em;
-	line-height: 1.08;
+	letter-spacing: -0.03em;
+	line-height: 1.06;
 	text-rendering: optimizeLegibility;
 	text-wrap: balance;
 }
@@ -178,7 +186,6 @@ p {
 	left: var(--gutter);
 }
 
-/* Centered container with consistent outer margins */
 .frame {
 	width: 100%;
 	max-width: var(--max-width);
@@ -186,55 +193,16 @@ p {
 	padding-inline: var(--gutter);
 }
 
-/* Primary & inverse buttons */
-.btn-primary {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	gap: 0.5rem;
-	background-color: var(--accent);
-	color: var(--accent-ink);
-	border: none;
-	border-radius: var(--radius);
-	padding: 0.8rem 1.45rem;
-	min-height: 44px;
-	font-family: var(--font-body);
-	font-size: var(--step-small);
-	font-weight: 500;
-	text-decoration: none;
-	cursor: pointer;
-	transition:
-		background-color 180ms var(--ease-out-expo),
-		transform 150ms var(--ease-out-expo);
-}
-
-@media (hover: hover) and (pointer: fine) {
-	.btn-primary:hover {
-		background-color: var(--accent-hover);
-		transform: translateY(-1px);
-	}
-}
-
-.btn-primary:active {
-	transform: scale(0.98);
-}
-
-.btn-primary:disabled {
-	opacity: 0.55;
-	cursor: not-allowed;
-	transform: none;
-}
-
+/* Primary & inverse buttons with dual-span vertical slot-roll hover */
+.btn-primary,
 .btn-inverse {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	gap: 0.5rem;
-	background-color: var(--inverse-ink);
-	color: var(--inverse-bg);
 	border: none;
 	border-radius: var(--radius);
-	padding: 0.8rem 1.45rem;
+	padding: 0.8rem 1.5rem;
 	min-height: 44px;
 	font-family: var(--font-body);
 	font-size: var(--step-small);
@@ -242,30 +210,62 @@ p {
 	text-decoration: none;
 	cursor: pointer;
 	transition:
-		background-color 180ms var(--ease-out-expo),
-		color 180ms var(--ease-out-expo),
+		background-color 200ms var(--ease-out-expo),
+		color 200ms var(--ease-out-expo),
 		transform 150ms var(--ease-out-expo);
 }
 
+.btn-primary {
+	background-color: var(--accent);
+	color: var(--accent-ink);
+}
+
+.btn-inverse {
+	background-color: var(--inverse-ink);
+	color: var(--inverse-bg);
+}
+
+.roll-wrap {
+	position: relative;
+	display: inline-flex;
+	flex-direction: column;
+	height: 1.3em;
+	line-height: 1.3em;
+	overflow: hidden;
+}
+
+.roll-wrap span {
+	display: block;
+	transition: transform 320ms var(--ease-out-expo);
+}
+
 @media (hover: hover) and (pointer: fine) {
+	.btn-primary:hover {
+		background-color: var(--accent-hover);
+	}
 	.btn-inverse:hover {
-		background-color: var(--accent);
-		color: var(--accent-ink);
-		transform: translateY(-1px);
+		background-color: var(--accent-bright);
+		color: #06150e;
+	}
+	.btn-primary:hover .roll-wrap span,
+	.btn-inverse:hover .roll-wrap span {
+		transform: translateY(-100%);
 	}
 }
 
+.btn-primary:active,
 .btn-inverse:active {
 	transform: scale(0.98);
 }
 
+.btn-primary:disabled,
 .btn-inverse:disabled {
 	opacity: 0.55;
 	cursor: not-allowed;
 	transform: none;
 }
 
-/* Progressive scroll reveal (always visible if JS fails or keyboard focuses inside) */
+/* Progressive scroll reveal */
 [data-reveal] {
 	transition:
 		opacity 520ms var(--ease-out-expo),
@@ -286,6 +286,13 @@ p {
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;
+	}
+	.roll-wrap span {
+		transition: none;
+	}
+	.btn-primary:hover .roll-wrap span,
+	.btn-inverse:hover .roll-wrap span {
+		transform: none;
 	}
 	[data-reveal] {
 		transition: opacity 150ms ease;

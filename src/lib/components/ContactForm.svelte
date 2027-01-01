@@ -111,9 +111,9 @@
 			{/if}
 
 			<div class="hp" aria-hidden="true">
-				<label>
+				<label for="cf-hp">
 					Website
-					<input type="text" tabindex="-1" autocomplete="off" bind:value={honeypot} />
+					<input id="cf-hp" name="website" type="text" tabindex="-1" autocomplete="off" bind:value={honeypot} />
 				</label>
 			</div>
 
